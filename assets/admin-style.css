@@ -1,0 +1,155 @@
+/* Multisite User Export - Admin Styles */
+
+.beardo-mue-export-form {
+    max-width: 900px;
+}
+
+.beardo-mue-checkbox-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+.beardo-mue-checkbox-grid label {
+    display: flex;
+    align-items: center;
+    padding: 5px;
+    margin: 0;
+}
+
+.beardo-mue-checkbox-grid input[type="checkbox"] {
+    margin-right: 8px;
+    margin-top: 0;
+}
+
+.beardo-mue-info-box {
+    margin-top: 30px;
+    padding-top: 5px;
+    padding-bottom: 12px;
+}
+
+.beardo-mue-info-box h3 {
+    margin-top: 0.5em;
+}
+
+.beardo-mue-info-box ul {
+    margin: 10px 0 0 20px;
+}
+
+.beardo-mue-info-box li {
+    margin-bottom: 8px;
+    line-height: 1.6;
+}
+
+.beardo-mue-history-page {
+    max-width: 1200px;
+}
+
+.beardo-mue-history-actions {
+    margin: 20px 0;
+}
+
+.beardo-mue-history-page .wp-list-table th {
+    font-weight: 600;
+}
+
+.beardo-mue-history-page .wp-list-table td {
+    vertical-align: middle;
+}
+
+/* Responsive adjustments */
+@media screen and (max-width: 782px) {
+    .beardo-mue-checkbox-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Button spacing */
+.beardo-mue-export-form .button-small {
+    margin-bottom: 10px;
+}
+
+/* Form table improvements */
+.beardo-mue-export-form .form-table th {
+    width: 200px;
+    padding-top: 20px;
+    vertical-align: top;
+}
+
+.beardo-mue-export-form .form-table td {
+    padding-top: 15px;
+}
+
+.beardo-mue-export-form .description {
+    font-style: italic;
+}
+
+/* Notice styling */
+.beardo-mue-export-form .notice {
+    margin: 20px 0;
+}
+
+/* Required field indicator */
+.beardo-mue-required {
+    color: #d63638;
+    font-weight: bold;
+}
+
+/* AJAX loading states */
+#beardo-mue-roles-loading {
+    padding: 10px 0;
+}
+
+#beardo-mue-roles-loading .spinner {
+    visibility: visible;
+}
+
+/* Form spacing */
+.beardo-mue-export-form-main {
+    margin-top: 20px;
+}
+
+/* Toast notifications (fixed so they're visible when scrolled) */
+.beardo-mue-toast-container {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 99999;
+    width: 420px;
+    max-width: calc(100vw - 40px);
+}
+
+.beardo-mue-toast-container .notice {
+    margin: 0;
+    margin-top: 10px;
+}
+
+.beardo-mue-toast-container .notice p {
+    margin: 0.6em 0;
+}
+
+/* Utility: rows/blocks toggled by JS (replaces inline style attributes) */
+.beardo-mue-hidden {
+    display: none;
+}
+
+.beardo-mue-inline-spinner {
+    float: none;
+    margin: 0;
+}
+
+/* History tab */
+.beardo-mue-inline-form {
+    display: inline-block;
+}
+
+.beardo-mue-history-notice,
+.beardo-mue-history-table {
+    margin-top: 20px;
+}
+
+.beardo-mue-history-summary {
+    margin-top: 15px;
+}
