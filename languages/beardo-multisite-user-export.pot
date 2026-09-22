@@ -9,12 +9,12 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-09-05T11:42:31+00:00\n"
+"POT-Creation-Date: 2026-09-22T12:57:00+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Domain: beardo-multisite-user-export\n"
 
-#: admin/class-beardo-mue-export-history.php:91
+#: admin/class-beardo-mue-export-history.php:92
 msgid "%d days"
 msgstr ""
 
@@ -26,7 +26,7 @@ msgstr ""
 msgid "Active Users Only"
 msgstr ""
 
-#: admin/class-beardo-mue-export-history.php:152
+#: admin/class-beardo-mue-export-history.php:153
 msgid "All Sites"
 msgstr ""
 
@@ -50,7 +50,11 @@ msgstr ""
 msgid "Choose the file format for your export."
 msgstr ""
 
-#: admin/class-beardo-mue-export-history.php:111
+#: includes/class-beardo-mue-spreadsheet-writer.php:152
+msgid "Could not build the Excel workbook."
+msgstr ""
+
+#: admin/class-beardo-mue-export-history.php:112
 msgid "Date/Time"
 msgstr ""
 
@@ -62,7 +66,7 @@ msgstr ""
 msgid "Deleted Users"
 msgstr ""
 
-#: admin/class-beardo-mue-export-history.php:159
+#: admin/class-beardo-mue-export-history.php:160
 msgid "Deleted site (#%d)"
 msgstr ""
 
@@ -83,7 +87,11 @@ msgid "Error loading roles: %s"
 msgstr ""
 
 #: admin/class-beardo-mue-export-forms.php:309
-msgid "Excel (XLS)"
+msgid "Excel (.xlsx)"
+msgstr ""
+
+#: includes/class-beardo-mue-spreadsheet-writer.php:84
+msgid "Excel export needs the PHP zip extension on this server. Use CSV instead."
 msgstr ""
 
 #: admin/class-beardo-mue-export-forms.php:304
@@ -96,6 +104,10 @@ msgstr ""
 
 #: admin/class-beardo-mue-export-history.php:73
 msgid "Export History as CSV"
+msgstr ""
+
+#: admin/class-beardo-mue-export-history.php:74
+msgid "Export History as Excel"
 msgstr ""
 
 #: admin/class-beardo-mue-export-forms.php:323
@@ -158,7 +170,7 @@ msgstr ""
 msgid "First select a site, then choose which roles from that site to export."
 msgstr ""
 
-#: admin/class-beardo-mue-export-history.php:116
+#: admin/class-beardo-mue-export-history.php:117
 msgid "Format"
 msgstr ""
 
@@ -210,7 +222,7 @@ msgstr ""
 msgid "Multisite User Export"
 msgstr ""
 
-#: includes/class-beardo-mue.php:82
+#: includes/class-beardo-mue.php:83
 msgid "Multisite User Export:"
 msgstr ""
 
@@ -218,11 +230,11 @@ msgstr ""
 msgid "Network-Wide Export:"
 msgstr ""
 
-#: admin/class-beardo-mue-export-history.php:79
+#: admin/class-beardo-mue-export-history.php:80
 msgid "No export history found."
 msgstr ""
 
-#: admin/class-beardo-mue-export-history.php:181
+#: admin/class-beardo-mue-export-history.php:182
 msgid "No history to export."
 msgstr ""
 
@@ -230,7 +242,7 @@ msgstr ""
 msgid "No roles found for this site."
 msgstr ""
 
-#: includes/class-beardo-mue-user-exporter.php:70
+#: includes/class-beardo-mue-user-exporter.php:74
 msgid "No users found matching the criteria."
 msgstr ""
 
@@ -266,7 +278,7 @@ msgstr ""
 msgid "Registration Date Range"
 msgstr ""
 
-#: admin/class-beardo-mue-export-history.php:87
+#: admin/class-beardo-mue-export-history.php:88
 msgid "Retention Period:"
 msgstr ""
 
@@ -274,11 +286,11 @@ msgstr ""
 msgid "Role(s)"
 msgstr ""
 
-#: admin/class-beardo-mue-export-history.php:113
+#: admin/class-beardo-mue-export-history.php:114
 msgid "Roles"
 msgstr ""
 
-#: includes/class-beardo-mue-export-request-validator.php:37 admin/class-beardo-mue-admin-page.php:137 admin/class-beardo-mue-export-history.php:175
+#: includes/class-beardo-mue-export-request-validator.php:37 admin/class-beardo-mue-admin-page.php:137 admin/class-beardo-mue-export-history.php:176
 msgid "Security check failed."
 msgstr ""
 
@@ -322,7 +334,7 @@ msgstr ""
 msgid "Select which fields to include in the export."
 msgstr ""
 
-#: admin/class-beardo-mue-export-history.php:114
+#: admin/class-beardo-mue-export-history.php:115
 msgid "Site"
 msgstr ""
 
@@ -346,7 +358,7 @@ msgstr ""
 msgid "The \"From\" date must be earlier than the \"To\" date."
 msgstr ""
 
-#: includes/class-beardo-mue.php:83 beardo-multisite-user-export.php:40
+#: includes/class-beardo-mue.php:84 beardo-multisite-user-export.php:39
 msgid "This plugin requires WordPress Multisite to be enabled."
 msgstr ""
 
@@ -354,11 +366,11 @@ msgstr ""
 msgid "To:"
 msgstr ""
 
-#: admin/class-beardo-mue-export-history.php:85
+#: admin/class-beardo-mue-export-history.php:86
 msgid "Total Exports:"
 msgstr ""
 
-#: admin/class-beardo-mue-export-history.php:112
+#: admin/class-beardo-mue-export-history.php:113
 msgid "User"
 msgstr ""
 
@@ -378,7 +390,7 @@ msgstr ""
 msgid "Username"
 msgstr ""
 
-#: admin/class-beardo-mue-export-history.php:115
+#: admin/class-beardo-mue-export-history.php:116
 msgid "Users Exported"
 msgstr ""
 
@@ -398,7 +410,7 @@ msgstr ""
 msgid "You do not have permission to access this page."
 msgstr ""
 
-#: beardo-multisite-user-export.php:44
+#: beardo-multisite-user-export.php:43
 msgid "You do not have permission to activate this plugin."
 msgstr ""
 
@@ -406,7 +418,7 @@ msgstr ""
 msgid "You do not have permission to export users."
 msgstr ""
 
-#: admin/class-beardo-mue-export-history.php:170
+#: admin/class-beardo-mue-export-history.php:171
 msgid "You do not have permission to perform this action."
 msgstr ""
 

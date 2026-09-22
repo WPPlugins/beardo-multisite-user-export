@@ -5,7 +5,7 @@ Tags: multisite, export users, user export, csv, network
 Requires at least: 5.8
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.3
+Stable tag: 1.3.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -34,7 +34,7 @@ Everything runs inside your own WordPress installation. There is no account to c
 = Formats that open cleanly =
 
 * **CSV**, UTF-8 with BOM, so accented names and non-Latin scripts open correctly in Excel, Numbers, and Google Sheets
-* **Excel** (.xls, Excel 2003 XML Spreadsheet format), opens directly in Microsoft Excel and LibreOffice
+* **Excel** (.xlsx), a genuine Office Open XML workbook that opens directly in Microsoft Excel, LibreOffice, Numbers, and Google Sheets with no format warning
 
 = Security built in, not bolted on =
 
@@ -55,7 +55,7 @@ User exports are personal data. This plugin was written to keep them safe by def
 
 = A complete audit trail =
 
-Every export is recorded: who ran it, which roles, which site, how many users, and in which format. The Export History tab shows the log, lets you download it as CSV, and prunes entries older than 90 days automatically. Developers can change the retention window through the `beardo_mue_history_retention_days` network option.
+Every export is recorded: who ran it, which roles, which site, how many users, and in which format. The Export History tab shows the log, lets you download it as CSV or Excel, and prunes entries older than 90 days automatically. Developers can change the retention window through the `beardo_mue_history_retention_days` network option.
 
 = What it does not do (yet) =
 
@@ -105,7 +105,7 @@ No. It is export-only by design.
 
 = Are exports logged? =
 
-Yes. Every export is recorded in the Export History tab with the user who ran it, the roles, the site, the row count, and the format. Entries are kept for 90 days by default, and the log itself can be downloaded as CSV. Developers can change the retention window through the `beardo_mue_history_retention_days` network option.
+Yes. Every export is recorded in the Export History tab with the user who ran it, the roles, the site, the row count, and the format. Entries are kept for 90 days by default, and the log itself can be downloaded as CSV or Excel. Developers can change the retention window through the `beardo_mue_history_retention_days` network option.
 
 = Does any user data leave my server? =
 
@@ -115,9 +115,9 @@ No. The plugin makes no external requests of any kind. Exports are generated on 
 
 Yes. Every cell is checked for formula-injection characters (`=`, `+`, `-`, `@`, tab, and carriage return) and escaped so spreadsheet applications treat them as text rather than executable formulas.
 
-= Which Excel format is the .xls file? =
+= Which Excel format is the .xlsx file? =
 
-Excel 2003 XML Spreadsheet, which Excel and LibreOffice open directly. Excel may show a one-time notice that the file format and extension differ. Click Yes and the file opens normally. If you prefer a plain format, choose CSV.
+A standard Office Open XML workbook (.xlsx), the same format Excel itself saves. It opens directly in Excel, LibreOffice, Numbers, and Google Sheets with no format-mismatch notice. Every cell is stored as text, so nothing is ever evaluated as a formula. Excel export requires PHP's zip extension; a clear message is shown if it is missing, and CSV always works.
 
 = What happens when I uninstall the plugin? =
 
@@ -132,9 +132,15 @@ WordPress 5.8 or later and PHP 8.0 or later, with multisite enabled.
 1. Export Users by Site: choose a site and its real roles load, with user counts
 2. Export Users by Role: network-wide role selection with unique user counts
 3. Field selection, status filter, registration date range, and format
-4. Export History Log: the full audit trail, downloadable as CSV
+4. Export History Log: the full audit trail, downloadable as CSV or Excel
 
 == Changelog ==
+
+= 1.3.1 =
+* Feature: Export History can now be downloaded as Excel as well as CSV
+* Change: Excel exports are now genuine .xlsx workbooks instead of Excel 2003 XML saved as .xls, so Excel opens them without the "file format and extension don't match" warning and Protected View no longer rejects them
+* Note: Excel export requires PHP's zip extension; a clear message is shown if it is missing, and CSV is unaffected
+* Refactor: CSV and Excel output for both the user export and the history export now share one spreadsheet writer, so every cell in every format is escaped by the same code path
 
 = 1.3 =
 * Rebrand: Plugin is now **Beardo Multisite User Export**, published by Beardo.Tools; the slug and text domain are now `beardo-multisite-user-export`
@@ -187,6 +193,9 @@ WordPress 5.8 or later and PHP 8.0 or later, with multisite enabled.
 * Chunked query processing for large networks
 
 == Upgrade Notice ==
+
+= 1.3.1 =
+Feature release: Export History now downloads as Excel too, and all Excel exports are genuine .xlsx files that open with no format warning. Safe to update; no action required. Excel export needs PHP's zip extension, CSV works everywhere.
 
 = 1.3 =
 Rebrand release: the plugin is now Beardo Multisite User Export. Internal option keys changed, so the export history from earlier versions is not carried over and the retention window returns to its 90-day default.

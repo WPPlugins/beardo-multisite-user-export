@@ -58,7 +58,7 @@ class Beardo_MUE_Export_Request_Validator {
 		}
 
 		$format = isset( $_POST['format'] ) ? sanitize_text_field( wp_unslash( $_POST['format'] ) ) : 'csv';
-		$format = self::normalize_allowed_value( $format, array( 'csv', 'excel' ), 'csv' );
+		$format = self::normalize_allowed_value( $format, Beardo_MUE_Spreadsheet_Writer::get_formats(), Beardo_MUE_Spreadsheet_Writer::FORMAT_CSV );
 
 		$user_status = isset( $_POST['user_status'] ) ? sanitize_text_field( wp_unslash( $_POST['user_status'] ) ) : 'all';
 		$user_status = self::normalize_allowed_value( $user_status, array( 'all', 'active', 'spam', 'deleted' ), 'all' );

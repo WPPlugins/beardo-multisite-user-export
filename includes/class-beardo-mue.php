@@ -53,6 +53,7 @@ class Beardo_MUE {
 	 */
 	private function load_dependencies() {
 		require_once BEARDO_MUE_PLUGIN_DIR . 'includes/class-beardo-mue-security.php'; // NOSONAR
+		require_once BEARDO_MUE_PLUGIN_DIR . 'includes/class-beardo-mue-spreadsheet-writer.php'; // NOSONAR
 		require_once BEARDO_MUE_PLUGIN_DIR . 'includes/class-beardo-mue-export-request-validator.php'; // NOSONAR
 		require_once BEARDO_MUE_PLUGIN_DIR . 'includes/class-beardo-mue-user-exporter.php'; // NOSONAR
 		require_once BEARDO_MUE_PLUGIN_DIR . 'admin/class-beardo-mue-export-forms.php'; // NOSONAR

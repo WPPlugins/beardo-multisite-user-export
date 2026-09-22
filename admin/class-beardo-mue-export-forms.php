@@ -306,7 +306,7 @@ class Beardo_MUE_Export_Forms {
 			<td>
 				<select name="format" id="beardo_mue_format" class="regular-text beardo-mue-format">
 					<option value="csv"><?php esc_html_e( 'CSV (Comma-Separated Values)', 'beardo-multisite-user-export' ); ?></option>
-					<option value="excel"><?php esc_html_e( 'Excel (XLS)', 'beardo-multisite-user-export' ); ?></option>
+					<option value="excel"><?php esc_html_e( 'Excel (.xlsx)', 'beardo-multisite-user-export' ); ?></option>
 				</select>
 				<p class="description"><?php esc_html_e( 'Choose the file format for your export.', 'beardo-multisite-user-export' ); ?></p>
 			</td>

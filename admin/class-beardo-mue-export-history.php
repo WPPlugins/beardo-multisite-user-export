@@ -70,7 +70,8 @@ class Beardo_MUE_Export_History {
 				<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" class="beardo-mue-inline-form">
 					<input type="hidden" name="action" value="beardo_mue_export_history">
 					<?php wp_nonce_field( Beardo_MUE_Security::NONCE_HISTORY ); ?>
-					<input type="submit" class="button button-secondary" value="<?php esc_attr_e( 'Export History as CSV', 'beardo-multisite-user-export' ); ?>">
+					<button type="submit" name="format" value="<?php echo esc_attr( Beardo_MUE_Spreadsheet_Writer::FORMAT_CSV ); ?>" class="button button-secondary"><?php esc_html_e( 'Export History as CSV', 'beardo-multisite-user-export' ); ?></button>
+					<button type="submit" name="format" value="<?php echo esc_attr( Beardo_MUE_Spreadsheet_Writer::FORMAT_EXCEL ); ?>" class="button button-secondary"><?php esc_html_e( 'Export History as Excel', 'beardo-multisite-user-export' ); ?></button>
 				</form>
 			</div>
 
@@ -163,7 +164,7 @@ class Beardo_MUE_Export_History {
 	}
 
 	/**
-	 * Export history as CSV.
+	 * Export history as CSV or Excel, per the posted format.
 	 */
 	public function export_history() {
 		if ( ! current_user_can( Beardo_MUE_Security::CAP_MANAGE ) ) {
@@ -181,37 +182,61 @@ class Beardo_MUE_Export_History {
 			wp_die( esc_html__( 'No history to export.', 'beardo-multisite-user-export' ) );
 		}
 
-		$filename = 'export-history-' . gmdate( 'Y-m-d' ) . '.csv';
-		header( 'Content-Type: text/csv; charset=utf-8' );
-		header( 'Content-Disposition: attachment; filename="' . $filename . '"' );
-		header( 'Pragma: no-cache' );
-		header( 'Expires: 0' );
+		$format = $this->get_requested_format();
 
-		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen -- streaming to php://output, not the filesystem.
-		$output = fopen( 'php://output', 'w' );
+		if ( ! Beardo_MUE_Spreadsheet_Writer::is_supported( $format ) ) {
+			wp_die( esc_html( Beardo_MUE_Spreadsheet_Writer::get_unsupported_message() ) );
+		}
 
-		// Add BOM for UTF-8.
-		fprintf( $output, chr( 0xEF ) . chr( 0xBB ) . chr( 0xBF ) );
+		$filename = 'export-history-' . gmdate( 'Y-m-d' ) . '.' . Beardo_MUE_Spreadsheet_Writer::get_extension( $format );
 
-		fputcsv( $output, array( 'Date/Time', 'User', 'Roles', 'Site', 'Users Exported', 'Format' ) );
+		Beardo_MUE_Spreadsheet_Writer::send(
+			$format,
+			$filename,
+			array( 'Date/Time', 'User', 'Roles', 'Site', 'Users Exported', 'Format' ),
+			$this->build_history_rows( $history ),
+			'Export History'
+		);
+	}
+
+	/**
+	 * Read the posted format, allowlisted against the writer's formats.
+	 *
+	 * Nonce verification happens in export_history() before this is called.
+	 *
+	 * @return string Format key; CSV when missing or unrecognised.
+	 */
+	private function get_requested_format() {
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- nonce verified in export_history().
+		$format = isset( $_POST['format'] ) ? sanitize_key( wp_unslash( $_POST['format'] ) ) : '';
+
+		if ( ! in_array( $format, Beardo_MUE_Spreadsheet_Writer::get_formats(), true ) ) {
+			return Beardo_MUE_Spreadsheet_Writer::FORMAT_CSV;
+		}
+
+		return $format;
+	}
+
+	/**
+	 * Build one row of raw cell values per history entry.
+	 *
+	 * @param array $history History entries.
+	 * @return array Rows in column order.
+	 */
+	private function build_history_rows( $history ) {
+		$rows = array();
 
 		foreach ( $history as $entry ) {
-			fputcsv(
-				$output,
-				array(
-					wp_date( 'Y-m-d H:i:s', $entry['timestamp'] ),
-					Beardo_MUE_Security::escape_csv_injection( $entry['user_name'] ),
-					Beardo_MUE_Security::escape_csv_injection( implode( ', ', $entry['roles'] ) ),
-					Beardo_MUE_Security::escape_csv_injection( $this->get_site_label( (int) $entry['site_id'] ) ),
-					(int) $entry['user_count'],
-					Beardo_MUE_Security::escape_csv_injection( strtoupper( $entry['format'] ) ),
-				)
+			$rows[] = array(
+				wp_date( 'Y-m-d H:i:s', $entry['timestamp'] ),
+				$entry['user_name'],
+				implode( ', ', $entry['roles'] ),
+				$this->get_site_label( (int) $entry['site_id'] ),
+				(int) $entry['user_count'],
+				strtoupper( $entry['format'] ),
 			);
 		}
 
-		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- closing php://output stream.
-		fclose( $output );
-		exit;
+		return $rows;
 	}
 }
-

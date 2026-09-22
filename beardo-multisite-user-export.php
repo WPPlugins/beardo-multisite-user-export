@@ -3,7 +3,7 @@
  * Plugin Name: Beardo Multisite User Export
  * Plugin URI: https://beardo.tools/plugins/multisite-user-export/
  * Description: Export users from WordPress multisite network by role, site, status, and date range. Supports CSV and Excel formats with comprehensive security measures.
- * Version: 1.3
+ * Version: 1.3.1
  * Author: Beardo.Tools
  * Author URI: https://beardo.tools
  * License: GPL-2.0-or-later
@@ -23,7 +23,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 // Define plugin constants.
-define( 'BEARDO_MUE_VERSION', '1.3' );
+define( 'BEARDO_MUE_VERSION', '1.3.1' );
 define( 'BEARDO_MUE_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'BEARDO_MUE_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 define( 'BEARDO_MUE_PLUGIN_BASENAME', plugin_basename( __FILE__ ) );

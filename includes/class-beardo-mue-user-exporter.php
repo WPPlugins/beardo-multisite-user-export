@@ -60,6 +60,10 @@ class Beardo_MUE_User_Exporter {
 			$this->get_available_fields()
 		);
 
+		if ( ! Beardo_MUE_Spreadsheet_Writer::is_supported( $filters['format'] ) ) {
+			wp_die( esc_html( Beardo_MUE_Spreadsheet_Writer::get_unsupported_message() ) );
+		}
+
 		// Large networks need more headroom than the defaults.
 		set_time_limit( 300 ); // phpcs:ignore Squiz.PHP.DiscouragedFunctions.Discouraged -- admin-only bulk export; fails silently where disabled.
 		wp_raise_memory_limit( 'admin' );
@@ -72,11 +76,7 @@ class Beardo_MUE_User_Exporter {
 
 		$this->log_export( $filters['roles'], $filters['site_id'], count( $users_data['users'] ), $filters['format'] );
 
-		if ( 'excel' === $filters['format'] ) {
-			$this->export_excel( $users_data, $filters['fields'], $filters['roles'], $filters['site_id'] );
-		}
-
-		$this->export_csv( $users_data, $filters['fields'], $filters['roles'], $filters['site_id'] );
+		$this->send_export( $filters['format'], $users_data, $filters['fields'], $filters['roles'], $filters['site_id'] );
 	}
 
 	/**
@@ -237,109 +237,48 @@ class Beardo_MUE_User_Exporter {
 	}
 
 	/**
-	 * Export as CSV.
+	 * Build the rows for the selected fields and stream them in the given format.
 	 *
-	 * @param array $users_data Users and their sites.
-	 * @param array $fields     Field keys to export.
-	 * @param array $roles      Role keys included in the export.
-	 * @param int   $site_id    Site ID (0 for all sites).
+	 * @param string $format     Writer format key.
+	 * @param array  $users_data Users and their sites.
+	 * @param array  $fields     Field keys to export.
+	 * @param array  $roles      Role keys included in the export.
+	 * @param int    $site_id    Site ID (0 for all sites).
 	 */
-	private function export_csv( $users_data, $fields, $roles, $site_id ) {
-		$users      = $users_data['users'];
-		$user_sites = $users_data['user_sites'];
+	private function send_export( $format, $users_data, $fields, $roles, $site_id ) {
+		$filename = $this->build_export_filename( $roles, $site_id, Beardo_MUE_Spreadsheet_Writer::get_extension( $format ) );
 
-		$filename = $this->build_export_filename( $roles, $site_id, 'csv' );
-
-		if ( ! ( defined( 'BEARDO_MUE_TEST_MODE' ) && BEARDO_MUE_TEST_MODE ) ) {
-			header( 'Content-Type: text/csv; charset=utf-8' );
-			header( 'Content-Disposition: attachment; filename="' . $filename . '"' );
-			header( 'Pragma: no-cache' );
-			header( 'Expires: 0' );
-		}
-
-		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen -- streaming to php://output, not the filesystem.
-		$output = fopen( 'php://output', 'w' );
-
-		// Add BOM for UTF-8.
-		fprintf( $output, chr( 0xEF ) . chr( 0xBB ) . chr( 0xBF ) );
-
-		fputcsv( $output, $this->get_field_labels( $fields ) );
-
-		foreach ( $users as $user ) {
-			$row = array();
-
-			foreach ( $fields as $field ) {
-				$value = $this->get_user_field_value( $user, $field, $user_sites );
-				$row[] = Beardo_MUE_Security::escape_csv_injection( $value );
-			}
-
-			fputcsv( $output, $row );
-		}
-
-		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- closing php://output stream.
-		fclose( $output );
-
-		if ( defined( 'BEARDO_MUE_TEST_MODE' ) && BEARDO_MUE_TEST_MODE ) {
-			return;
-		}
-
-		exit;
+		Beardo_MUE_Spreadsheet_Writer::send(
+			$format,
+			$filename,
+			$this->get_field_labels( $fields ),
+			$this->build_export_rows( $users_data, $fields ),
+			'Users'
+		);
 	}
 
 	/**
-	 * Export as Excel (SpreadsheetML XML format).
+	 * Build one row of raw cell values per user.
 	 *
 	 * @param array $users_data Users and their sites.
 	 * @param array $fields     Field keys to export.
-	 * @param array $roles      Role keys included in the export.
-	 * @param int   $site_id    Site ID (0 for all sites).
+	 * @return array Rows of cell values in field order.
 	 */
-	private function export_excel( $users_data, $fields, $roles, $site_id ) {
-		$users      = $users_data['users'];
+	private function build_export_rows( $users_data, $fields ) {
 		$user_sites = $users_data['user_sites'];
+		$rows       = array();
 
-		$filename = $this->build_export_filename( $roles, $site_id, 'xls' );
-
-		if ( ! ( defined( 'BEARDO_MUE_TEST_MODE' ) && BEARDO_MUE_TEST_MODE ) ) {
-			header( 'Content-Type: application/vnd.ms-excel; charset=utf-8' );
-			header( 'Content-Disposition: attachment; filename="' . $filename . '"' );
-			header( 'Pragma: no-cache' );
-			header( 'Expires: 0' );
-		}
-
-		echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
-		echo '<?mso-application progid="Excel.Sheet"?>' . "\n";
-		echo '<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"' . "\n";
-		echo ' xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">' . "\n";
-		echo '<Worksheet ss:Name="Users">' . "\n";
-		echo '<Table>' . "\n";
-
-		echo '<Row>' . "\n";
-		foreach ( $this->get_field_labels( $fields ) as $label ) {
-			echo '<Cell><Data ss:Type="String">' . esc_html( (string) $label ) . '</Data></Cell>' . "\n";
-		}
-		echo '</Row>' . "\n";
-
-		foreach ( $users as $user ) {
-			echo '<Row>' . "\n";
+		foreach ( $users_data['users'] as $user ) {
+			$row = array();
 
 			foreach ( $fields as $field ) {
-				$value = $this->get_user_field_value( $user, $field, $user_sites );
-				echo '<Cell><Data ss:Type="String">' . esc_html( (string) $value ) . '</Data></Cell>' . "\n";
+				$row[] = $this->get_user_field_value( $user, $field, $user_sites );
 			}
 
-			echo '</Row>' . "\n";
+			$rows[] = $row;
 		}
 
-		echo '</Table>' . "\n";
-		echo '</Worksheet>' . "\n";
-		echo '</Workbook>' . "\n";
-
-		if ( defined( 'BEARDO_MUE_TEST_MODE' ) && BEARDO_MUE_TEST_MODE ) {
-			return;
-		}
-
-		exit;
+		return $rows;
 	}
 
 	/**
