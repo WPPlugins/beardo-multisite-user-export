@@ -5,7 +5,7 @@ Tags: multisite, export users, user export, csv, network
 Requires at least: 5.8
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.3.1
+Stable tag: 1.3.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -136,6 +136,11 @@ WordPress 5.8 or later and PHP 8.0 or later, with multisite enabled.
 
 == Changelog ==
 
+= 1.3.2 =
+* Security: CSV exports now use RFC 4180 quoting (quotes doubled, no backslash escape), so a user-supplied name containing a \" sequence can no longer break out of its cell and slip unescaped values past formula-injection protection
+* Security: The user status filter now reads the network spam/deleted flags from the user account instead of user meta, where they never exist; previously "Active Users Only" (the default) also exported spam and deleted accounts, the Spam and Deleted filters returned nothing, and the Status column always showed Active
+* Hardening: Release workflows pin third-party GitHub Actions to commit SHAs, and CI runs `composer audit`
+
 = 1.3.1 =
 * Feature: Export History can now be downloaded as Excel as well as CSV
 * Change: Excel exports are now genuine .xlsx workbooks instead of Excel 2003 XML saved as .xls, so Excel opens them without the "file format and extension don't match" warning and Protected View no longer rejects them
@@ -193,6 +198,9 @@ WordPress 5.8 or later and PHP 8.0 or later, with multisite enabled.
 * Chunked query processing for large networks
 
 == Upgrade Notice ==
+
+= 1.3.2 =
+Security hardening release: fixes CSV quoting so user-supplied names cannot spill into adjacent cells, and fixes the status filter so "Active Users Only" no longer includes spam and deleted accounts. Update recommended for all networks.
 
 = 1.3.1 =
 Feature release: Export History now downloads as Excel too, and all Excel exports are genuine .xlsx files that open with no format warning. Safe to update; no action required. Excel export needs PHP's zip extension, CSV works everywhere.

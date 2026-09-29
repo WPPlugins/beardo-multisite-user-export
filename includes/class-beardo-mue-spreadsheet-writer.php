@@ -45,6 +45,21 @@ class Beardo_MUE_Spreadsheet_Writer {
 	const MIME_EXCEL = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
 
 	/**
+	 * CSV field separator.
+	 */
+	const CSV_SEPARATOR = ',';
+
+	/**
+	 * CSV field enclosure.
+	 */
+	const CSV_ENCLOSURE = '"';
+
+	/**
+	 * CSV escape character: empty for RFC 4180 quote doubling.
+	 */
+	const CSV_ESCAPE = '';
+
+	/**
 	 * Every format this writer can produce.
 	 *
 	 * @return string[] Format keys.
@@ -104,6 +119,26 @@ class Beardo_MUE_Spreadsheet_Writer {
 	}
 
 	/**
+	 * Write one CSV row with formula-injection escaping on every cell.
+	 *
+	 * @param resource $output Output stream.
+	 * @param array    $row    Raw cell values.
+	 */
+	private static function write_csv_row( $output, $row ) {
+		// RFC 4180: an empty escape character makes fputcsv() double every
+		// quote. PHP's default backslash escape leaves a \" sequence undoubled,
+		// which spreadsheet apps read as the end of the cell, so the rest of
+		// the value would spill into new, unescaped cells.
+		fputcsv(
+			$output,
+			array_map( array( 'Beardo_MUE_Security', 'escape_csv_injection' ), $row ),
+			self::CSV_SEPARATOR,
+			self::CSV_ENCLOSURE,
+			self::CSV_ESCAPE
+		);
+	}
+
+	/**
 	 * Stream CSV with a UTF-8 BOM and formula-injection escaping on every cell.
 	 *
 	 * @param string $filename Download filename.
@@ -119,10 +154,10 @@ class Beardo_MUE_Spreadsheet_Writer {
 		// Add BOM for UTF-8.
 		fprintf( $output, chr( 0xEF ) . chr( 0xBB ) . chr( 0xBF ) );
 
-		fputcsv( $output, array_map( array( 'Beardo_MUE_Security', 'escape_csv_injection' ), $headers ) );
+		self::write_csv_row( $output, $headers );
 
 		foreach ( $rows as $row ) {
-			fputcsv( $output, array_map( array( 'Beardo_MUE_Security', 'escape_csv_injection' ), $row ) );
+			self::write_csv_row( $output, $row );
 		}
 
 		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- closing php://output stream.

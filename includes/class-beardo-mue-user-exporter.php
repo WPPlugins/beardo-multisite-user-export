@@ -220,8 +220,8 @@ class Beardo_MUE_User_Exporter {
 		$matches = true;
 
 		if ( 'all' !== $status ) {
-			$spam    = (bool) get_user_meta( $user->ID, 'spam', true );
-			$deleted = (bool) get_user_meta( $user->ID, 'deleted', true );
+			$spam    = $this->is_user_flagged( $user, 'spam' );
+			$deleted = $this->is_user_flagged( $user, 'deleted' );
 			$active  = ( ! $spam && ! $deleted );
 
 			if ( 'active' === $status ) {
@@ -369,18 +369,30 @@ class Beardo_MUE_User_Exporter {
 	 * @return string Status label.
 	 */
 	private function get_user_status( $user ) {
-		$spam    = get_user_meta( $user->ID, 'spam', true );
-		$deleted = get_user_meta( $user->ID, 'deleted', true );
-
-		if ( ! empty( $deleted ) ) {
+		if ( $this->is_user_flagged( $user, 'deleted' ) ) {
 			return 'Deleted';
 		}
 
-		if ( ! empty( $spam ) ) {
+		if ( $this->is_user_flagged( $user, 'spam' ) ) {
 			return 'Spam';
 		}
 
 		return 'Active';
+	}
+
+	/**
+	 * Whether a network status flag is set on the user.
+	 *
+	 * On multisite, spam and deleted are columns on the users table, not user
+	 * meta, so they are read from the user object; get_user_meta() would
+	 * always return empty and report every account as active.
+	 *
+	 * @param WP_User|object $user User object.
+	 * @param string         $flag 'spam' or 'deleted'.
+	 * @return bool Whether the flag is set.
+	 */
+	private function is_user_flagged( $user, $flag ) {
+		return ! empty( $user->$flag );
 	}
 
 	/**
