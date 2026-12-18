@@ -56,7 +56,7 @@ class Beardo_MUE_Export_History {
 
 		?>
 		<div class="beardo-mue-history-page">
-			<p>
+			<p class="beardo-mue-intro">
 				<?php
 				printf(
 					/* translators: %d: number of days history records are kept. */
@@ -66,35 +66,41 @@ class Beardo_MUE_Export_History {
 				?>
 			</p>
 
-			<div class="beardo-mue-history-actions">
-				<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" class="beardo-mue-inline-form">
-					<input type="hidden" name="action" value="beardo_mue_export_history">
-					<?php wp_nonce_field( Beardo_MUE_Security::NONCE_HISTORY ); ?>
-					<button type="submit" name="format" value="<?php echo esc_attr( Beardo_MUE_Spreadsheet_Writer::FORMAT_CSV ); ?>" class="button button-secondary"><?php esc_html_e( 'Export History as CSV', 'beardo-multisite-user-export' ); ?></button>
-					<button type="submit" name="format" value="<?php echo esc_attr( Beardo_MUE_Spreadsheet_Writer::FORMAT_EXCEL ); ?>" class="button button-secondary"><?php esc_html_e( 'Export History as Excel', 'beardo-multisite-user-export' ); ?></button>
-				</form>
-			</div>
-
-			<?php if ( empty( $history ) ) : ?>
-				<div class="notice notice-info beardo-mue-history-notice">
-					<p><?php esc_html_e( 'No export history found.', 'beardo-multisite-user-export' ); ?></p>
+			<div class="beardo-mue-card">
+				<div class="beardo-mue-history-actions">
+					<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" class="beardo-mue-inline-form">
+						<input type="hidden" name="action" value="beardo_mue_export_history">
+						<?php wp_nonce_field( Beardo_MUE_Security::NONCE_HISTORY ); ?>
+						<button type="submit" name="format" value="<?php echo esc_attr( Beardo_MUE_Spreadsheet_Writer::FORMAT_CSV ); ?>" class="button button-secondary"><?php esc_html_e( 'Export History as CSV', 'beardo-multisite-user-export' ); ?></button>
+						<button type="submit" name="format" value="<?php echo esc_attr( Beardo_MUE_Spreadsheet_Writer::FORMAT_EXCEL ); ?>" class="button button-secondary"><?php esc_html_e( 'Export History as Excel', 'beardo-multisite-user-export' ); ?></button>
+					</form>
 				</div>
-			<?php else : ?>
-				<?php $this->render_history_table( $history ); ?>
 
-				<p class="beardo-mue-history-summary">
-					<strong><?php esc_html_e( 'Total Exports:', 'beardo-multisite-user-export' ); ?></strong>
-					<?php echo esc_html( number_format_i18n( count( $history ) ) ); ?> |
-					<strong><?php esc_html_e( 'Retention Period:', 'beardo-multisite-user-export' ); ?></strong>
-					<?php
-					printf(
-						/* translators: %d: number of days. */
-						esc_html__( '%d days', 'beardo-multisite-user-export' ),
-						(int) $retention_days
-					);
-					?>
-				</p>
-			<?php endif; ?>
+				<?php if ( empty( $history ) ) : ?>
+					<p class="beardo-mue-empty"><?php esc_html_e( 'No export history found.', 'beardo-multisite-user-export' ); ?></p>
+				<?php else : ?>
+					<div class="beardo-mue-table-wrap">
+						<?php $this->render_history_table( $history ); ?>
+					</div>
+
+					<ul class="beardo-mue-meta">
+						<li>
+							<strong><?php esc_html_e( 'Total Exports:', 'beardo-multisite-user-export' ); ?></strong>
+							<?php echo esc_html( number_format_i18n( count( $history ) ) ); ?>
+						</li>
+						<li>
+							<strong><?php esc_html_e( 'Retention Period:', 'beardo-multisite-user-export' ); ?></strong>
+							<?php
+							printf(
+								/* translators: %d: number of days. */
+								esc_html__( '%d days', 'beardo-multisite-user-export' ),
+								(int) $retention_days
+							);
+							?>
+						</li>
+					</ul>
+				<?php endif; ?>
+			</div>
 		</div>
 		<?php
 	}
@@ -106,7 +112,7 @@ class Beardo_MUE_Export_History {
 	 */
 	private function render_history_table( $history ) {
 		?>
-		<table class="wp-list-table widefat fixed striped beardo-mue-history-table">
+		<table class="wp-list-table widefat striped beardo-mue-history-table">
 			<thead>
 				<tr>
 					<th scope="col"><?php esc_html_e( 'Date/Time', 'beardo-multisite-user-export' ); ?></th>

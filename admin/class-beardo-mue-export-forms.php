@@ -3,6 +3,8 @@
  * Export form renderer.
  *
  * Renders the by-role and by-site export forms for the network admin screen.
+ * Each setting is its own card (the family's standard admin look); the ids
+ * and classes admin-script.js reads are part of the markup contract.
  *
  * @package Beardo_MUE
  */
@@ -28,7 +30,7 @@ class Beardo_MUE_Export_Forms {
 		<div class="beardo-mue-export-form">
 			<?php $this->render_ssl_warning( $is_ssl ); ?>
 
-			<p>
+			<p class="beardo-mue-intro">
 				<strong><?php esc_html_e( 'Network-Wide Export:', 'beardo-multisite-user-export' ); ?></strong>
 				<?php esc_html_e( 'Select roles to export users across all sites in the network. Users will be deduplicated and shown with all their associated sites.', 'beardo-multisite-user-export' ); ?>
 			</p>
@@ -39,30 +41,23 @@ class Beardo_MUE_Export_Forms {
 				<input type="hidden" name="site_id" value="0">
 				<?php wp_nonce_field( Beardo_MUE_Security::NONCE_EXPORT ); ?>
 
-				<table class="form-table">
-					<tr>
-						<th scope="row">
-							<span><?php esc_html_e( 'User Roles', 'beardo-multisite-user-export' ); ?></span>
-						</th>
-						<td>
-							<fieldset>
-								<legend class="screen-reader-text"><span><?php esc_html_e( 'Select roles', 'beardo-multisite-user-export' ); ?></span></legend>
-								<?php $this->render_select_buttons( 'roles' ); ?>
-								<div class="beardo-mue-checkbox-grid">
-									<?php foreach ( $roles_with_counts as $role_key => $role_data ) : ?>
-										<label>
-											<input type="checkbox" name="export_roles[]" value="<?php echo esc_attr( $role_key ); ?>" class="beardo-mue-role-checkbox">
-											<?php echo esc_html( $role_data['name'] . ' (' . $role_data['count'] . ')' ); ?>
-										</label>
-									<?php endforeach; ?>
-								</div>
-								<p class="description"><?php esc_html_e( 'Select one or more roles. Counts show unique users across the network.', 'beardo-multisite-user-export' ); ?></p>
-							</fieldset>
-						</td>
-					</tr>
+				<div class="beardo-mue-card">
+					<fieldset>
+						<legend class="beardo-mue-card-title"><?php esc_html_e( 'User Roles', 'beardo-multisite-user-export' ); ?></legend>
+						<p class="description"><?php esc_html_e( 'Select one or more roles. Counts show unique users across the network.', 'beardo-multisite-user-export' ); ?></p>
+						<?php $this->render_select_buttons( 'roles' ); ?>
+						<div class="beardo-mue-checkbox-grid">
+							<?php foreach ( $roles_with_counts as $role_key => $role_data ) : ?>
+								<label>
+									<input type="checkbox" name="export_roles[]" value="<?php echo esc_attr( $role_key ); ?>" class="beardo-mue-role-checkbox">
+									<span><?php echo esc_html( $role_data['name'] ); ?> <span class="beardo-mue-count"><?php echo esc_html( '(' . $role_data['count'] . ')' ); ?></span></span>
+								</label>
+							<?php endforeach; ?>
+						</div>
+					</fieldset>
+				</div>
 
-					<?php $this->render_common_fields(); ?>
-				</table>
+				<?php $this->render_common_fields(); ?>
 
 				<?php $this->render_submit_row( $is_ssl ); ?>
 			</form>
@@ -82,7 +77,7 @@ class Beardo_MUE_Export_Forms {
 		<div class="beardo-mue-export-form">
 			<?php $this->render_ssl_warning( $is_ssl ); ?>
 
-			<p>
+			<p class="beardo-mue-intro">
 				<strong><?php esc_html_e( 'Site-Specific Export:', 'beardo-multisite-user-export' ); ?></strong>
 				<?php esc_html_e( 'First select a site, then choose which roles from that site to export.', 'beardo-multisite-user-export' ); ?>
 			</p>
@@ -92,26 +87,20 @@ class Beardo_MUE_Export_Forms {
 				<input type="hidden" name="export_mode" value="by_site">
 				<?php wp_nonce_field( Beardo_MUE_Security::NONCE_EXPORT ); ?>
 
-				<table class="form-table">
-					<tr>
-						<th scope="row">
-							<label for="site_id_select"><?php esc_html_e( 'Select Site', 'beardo-multisite-user-export' ); ?> <span class="beardo-mue-required">*</span></label>
-						</th>
-						<td>
-							<select name="site_id" id="site_id_select" class="regular-text" required>
-								<option value=""><?php esc_html_e( '-- Select a Site --', 'beardo-multisite-user-export' ); ?></option>
-								<?php $this->render_site_options(); ?>
-							</select>
-							<p class="description"><?php esc_html_e( 'Select a site to load its available roles.', 'beardo-multisite-user-export' ); ?></p>
-						</td>
-					</tr>
+				<div class="beardo-mue-card">
+					<label for="site_id_select" class="beardo-mue-card-title"><?php esc_html_e( 'Select Site', 'beardo-multisite-user-export' ); ?> <span class="beardo-mue-required" aria-hidden="true">*</span></label>
+					<p class="description"><?php esc_html_e( 'Select a site to load its available roles.', 'beardo-multisite-user-export' ); ?></p>
+					<select name="site_id" id="site_id_select" required>
+						<option value=""><?php esc_html_e( '-- Select a Site --', 'beardo-multisite-user-export' ); ?></option>
+						<?php $this->render_site_options(); ?>
+					</select>
+				</div>
 
-					<?php $this->render_ajax_roles_row(); ?>
+				<?php $this->render_ajax_roles_card(); ?>
 
-					<tbody id="beardo-mue-common-fields" class="beardo-mue-hidden">
-						<?php $this->render_common_fields(); ?>
-					</tbody>
-				</table>
+				<div id="beardo-mue-common-fields" class="beardo-mue-hidden">
+					<?php $this->render_common_fields(); ?>
+				</div>
 
 				<?php $this->render_submit_row( $is_ssl, true ); ?>
 			</form>
@@ -137,28 +126,23 @@ class Beardo_MUE_Export_Forms {
 	}
 
 	/**
-	 * Render the AJAX-populated roles row for the by-site form.
+	 * Render the AJAX-populated roles card for the by-site form.
 	 */
-	private function render_ajax_roles_row() {
+	private function render_ajax_roles_card() {
 		?>
-		<tr id="beardo-mue-roles-row" class="beardo-mue-hidden">
-			<th scope="row">
-				<span><?php esc_html_e( 'User Roles', 'beardo-multisite-user-export' ); ?></span>
-			</th>
-			<td>
-				<div id="beardo-mue-roles-loading" class="beardo-mue-hidden">
-					<span class="spinner is-active beardo-mue-inline-spinner"></span> <?php esc_html_e( 'Loading roles…', 'beardo-multisite-user-export' ); ?>
+		<div id="beardo-mue-roles-row" class="beardo-mue-card beardo-mue-hidden">
+			<div id="beardo-mue-roles-loading" class="beardo-mue-hidden">
+				<span class="spinner is-active beardo-mue-inline-spinner"></span> <?php esc_html_e( 'Loading roles…', 'beardo-multisite-user-export' ); ?>
+			</div>
+			<fieldset id="beardo-mue-roles-container" class="beardo-mue-hidden">
+				<legend class="beardo-mue-card-title"><?php esc_html_e( 'User Roles', 'beardo-multisite-user-export' ); ?></legend>
+				<p class="description"><?php esc_html_e( 'Select one or more roles from this site.', 'beardo-multisite-user-export' ); ?></p>
+				<?php $this->render_select_buttons( 'roles' ); ?>
+				<div id="beardo-mue-roles-list" class="beardo-mue-checkbox-grid">
+					<!-- Roles will be loaded via AJAX -->
 				</div>
-				<fieldset id="beardo-mue-roles-container" class="beardo-mue-hidden">
-					<legend class="screen-reader-text"><span><?php esc_html_e( 'Select roles', 'beardo-multisite-user-export' ); ?></span></legend>
-					<?php $this->render_select_buttons( 'roles' ); ?>
-					<div id="beardo-mue-roles-list" class="beardo-mue-checkbox-grid">
-						<!-- Roles will be loaded via AJAX -->
-					</div>
-					<p class="description"><?php esc_html_e( 'Select one or more roles from this site.', 'beardo-multisite-user-export' ); ?></p>
-				</fieldset>
-			</td>
-		</tr>
+			</fieldset>
+		</div>
 		<?php
 	}
 
@@ -172,7 +156,7 @@ class Beardo_MUE_Export_Forms {
 			return;
 		}
 		?>
-		<div class="notice notice-warning">
+		<div class="notice notice-warning inline">
 			<p>
 				<strong><?php esc_html_e( 'Warning:', 'beardo-multisite-user-export' ); ?></strong>
 				<?php esc_html_e( 'Your site is not using HTTPS. For security reasons, user data exports require a secure connection. Please enable SSL/TLS.', 'beardo-multisite-user-export' ); ?>
@@ -189,7 +173,7 @@ class Beardo_MUE_Export_Forms {
 	 */
 	private function render_submit_row( $is_ssl, $hidden = false ) {
 		?>
-		<p class="submit <?php echo $hidden ? 'beardo-mue-hidden' : ''; ?>" id="beardo-mue-submit-row">
+		<p class="submit beardo-mue-actions <?php echo $hidden ? 'beardo-mue-hidden' : ''; ?>" id="beardo-mue-submit-row">
 			<input type="submit" name="submit" class="button button-primary"
 				value="<?php esc_attr_e( 'Export Users', 'beardo-multisite-user-export' ); ?>" <?php disabled( ! $is_ssl ); ?>>
 		</p>
@@ -203,7 +187,7 @@ class Beardo_MUE_Export_Forms {
 	 */
 	private function render_select_buttons( $target ) {
 		?>
-		<p>
+		<p class="beardo-mue-select-buttons">
 			<button type="button" class="button button-small beardo-mue-select-all-<?php echo esc_attr( $target ); ?>"><?php esc_html_e( 'Select All', 'beardo-multisite-user-export' ); ?></button>
 			<button type="button" class="button button-small beardo-mue-deselect-all-<?php echo esc_attr( $target ); ?>"><?php esc_html_e( 'Deselect All', 'beardo-multisite-user-export' ); ?></button>
 		</p>
@@ -214,44 +198,51 @@ class Beardo_MUE_Export_Forms {
 	 * Render common export fields.
 	 */
 	private function render_common_fields() {
-		$this->render_status_and_date_fields();
+		$this->render_status_field();
+		$this->render_date_range_field();
 		$this->render_field_selection();
 		$this->render_format_field();
 	}
 
 	/**
-	 * Render the user status and date range rows.
+	 * Render the user status card.
 	 */
-	private function render_status_and_date_fields() {
+	private function render_status_field() {
 		?>
-		<tr>
-			<th scope="row">
-				<label for="user_status"><?php esc_html_e( 'User Status', 'beardo-multisite-user-export' ); ?></label>
-			</th>
-			<td>
-				<select name="user_status" id="user_status" class="regular-text beardo-mue-user-status">
-					<option value="all"><?php esc_html_e( 'All Users', 'beardo-multisite-user-export' ); ?></option>
-					<option value="active" selected><?php esc_html_e( 'Active Users Only', 'beardo-multisite-user-export' ); ?></option>
-					<option value="spam"><?php esc_html_e( 'Spam Users', 'beardo-multisite-user-export' ); ?></option>
-					<option value="deleted"><?php esc_html_e( 'Deleted Users', 'beardo-multisite-user-export' ); ?></option>
-				</select>
-				<p class="description"><?php esc_html_e( 'Filter users by their account status.', 'beardo-multisite-user-export' ); ?></p>
-			</td>
-		</tr>
+		<div class="beardo-mue-card">
+			<label for="user_status" class="beardo-mue-card-title"><?php esc_html_e( 'User Status', 'beardo-multisite-user-export' ); ?></label>
+			<p class="description"><?php esc_html_e( 'Filter users by their account status.', 'beardo-multisite-user-export' ); ?></p>
+			<select name="user_status" id="user_status" class="beardo-mue-user-status">
+				<option value="all"><?php esc_html_e( 'All Users', 'beardo-multisite-user-export' ); ?></option>
+				<option value="active" selected><?php esc_html_e( 'Active Users Only', 'beardo-multisite-user-export' ); ?></option>
+				<option value="spam"><?php esc_html_e( 'Spam Users', 'beardo-multisite-user-export' ); ?></option>
+				<option value="deleted"><?php esc_html_e( 'Deleted Users', 'beardo-multisite-user-export' ); ?></option>
+			</select>
+		</div>
+		<?php
+	}
 
-		<tr>
-			<th scope="row">
-				<span><?php esc_html_e( 'Registration Date Range', 'beardo-multisite-user-export' ); ?></span>
-			</th>
-			<td>
-				<label for="date_from"><?php esc_html_e( 'From:', 'beardo-multisite-user-export' ); ?></label>
-				<input type="date" name="date_from" id="date_from" class="regular-text beardo-mue-date-from">
-				<br><br>
-				<label for="date_to"><?php esc_html_e( 'To:', 'beardo-multisite-user-export' ); ?></label>
-				<input type="date" name="date_to" id="date_to" class="regular-text beardo-mue-date-to">
+	/**
+	 * Render the registration date range card.
+	 */
+	private function render_date_range_field() {
+		?>
+		<div class="beardo-mue-card">
+			<fieldset>
+				<legend class="beardo-mue-card-title"><?php esc_html_e( 'Registration Date Range', 'beardo-multisite-user-export' ); ?></legend>
 				<p class="description"><?php esc_html_e( 'Optional: Filter users by registration date.', 'beardo-multisite-user-export' ); ?></p>
-			</td>
-		</tr>
+				<div class="beardo-mue-date-range">
+					<label for="date_from">
+						<span><?php esc_html_e( 'From:', 'beardo-multisite-user-export' ); ?></span>
+						<input type="date" name="date_from" id="date_from" class="beardo-mue-date-from">
+					</label>
+					<label for="date_to">
+						<span><?php esc_html_e( 'To:', 'beardo-multisite-user-export' ); ?></span>
+						<input type="date" name="date_to" id="date_to" class="beardo-mue-date-to">
+					</label>
+				</div>
+			</fieldset>
+		</div>
 		<?php
 	}
 
@@ -271,46 +262,37 @@ class Beardo_MUE_Export_Forms {
 			'status'     => __( 'Status', 'beardo-multisite-user-export' ),
 		);
 		?>
-		<tr>
-			<th scope="row">
-				<span><?php esc_html_e( 'Fields to Export', 'beardo-multisite-user-export' ); ?></span>
-			</th>
-			<td>
-				<fieldset>
-					<legend class="screen-reader-text"><span><?php esc_html_e( 'Select fields', 'beardo-multisite-user-export' ); ?></span></legend>
-					<?php $this->render_select_buttons( 'fields' ); ?>
-					<div class="beardo-mue-checkbox-grid">
-						<?php foreach ( $export_fields as $field_key => $field_label ) : ?>
-							<label>
-								<input type="checkbox" name="fields[]" value="<?php echo esc_attr( $field_key ); ?>" checked class="beardo-mue-field-checkbox">
-								<?php echo esc_html( $field_label ); ?>
-							</label>
-						<?php endforeach; ?>
-					</div>
-					<p class="description"><?php esc_html_e( 'Select which fields to include in the export.', 'beardo-multisite-user-export' ); ?></p>
-				</fieldset>
-			</td>
-		</tr>
+		<div class="beardo-mue-card">
+			<fieldset>
+				<legend class="beardo-mue-card-title"><?php esc_html_e( 'Fields to Export', 'beardo-multisite-user-export' ); ?></legend>
+				<p class="description"><?php esc_html_e( 'Select which fields to include in the export.', 'beardo-multisite-user-export' ); ?></p>
+				<?php $this->render_select_buttons( 'fields' ); ?>
+				<div class="beardo-mue-checkbox-grid">
+					<?php foreach ( $export_fields as $field_key => $field_label ) : ?>
+						<label>
+							<input type="checkbox" name="fields[]" value="<?php echo esc_attr( $field_key ); ?>" checked class="beardo-mue-field-checkbox">
+							<span><?php echo esc_html( $field_label ); ?></span>
+						</label>
+					<?php endforeach; ?>
+				</div>
+			</fieldset>
+		</div>
 		<?php
 	}
 
 	/**
-	 * Render the export format row.
+	 * Render the export format card.
 	 */
 	private function render_format_field() {
 		?>
-		<tr>
-			<th scope="row">
-				<label for="beardo_mue_format"><?php esc_html_e( 'Export Format', 'beardo-multisite-user-export' ); ?></label>
-			</th>
-			<td>
-				<select name="format" id="beardo_mue_format" class="regular-text beardo-mue-format">
-					<option value="csv"><?php esc_html_e( 'CSV (Comma-Separated Values)', 'beardo-multisite-user-export' ); ?></option>
-					<option value="excel"><?php esc_html_e( 'Excel (.xlsx)', 'beardo-multisite-user-export' ); ?></option>
-				</select>
-				<p class="description"><?php esc_html_e( 'Choose the file format for your export.', 'beardo-multisite-user-export' ); ?></p>
-			</td>
-		</tr>
+		<div class="beardo-mue-card">
+			<label for="beardo_mue_format" class="beardo-mue-card-title"><?php esc_html_e( 'Export Format', 'beardo-multisite-user-export' ); ?></label>
+			<p class="description"><?php esc_html_e( 'Choose the file format for your export.', 'beardo-multisite-user-export' ); ?></p>
+			<select name="format" id="beardo_mue_format" class="beardo-mue-format">
+				<option value="csv"><?php esc_html_e( 'CSV (Comma-Separated Values)', 'beardo-multisite-user-export' ); ?></option>
+				<option value="excel"><?php esc_html_e( 'Excel (.xlsx)', 'beardo-multisite-user-export' ); ?></option>
+			</select>
+		</div>
 		<?php
 	}
 
@@ -319,8 +301,8 @@ class Beardo_MUE_Export_Forms {
 	 */
 	private function render_info_box() {
 		?>
-		<div class="notice notice-info inline beardo-mue-info-box">
-			<h3><?php esc_html_e( 'Export Information', 'beardo-multisite-user-export' ); ?></h3>
+		<div class="beardo-mue-card beardo-mue-info-box">
+			<h2 class="beardo-mue-card-title"><?php esc_html_e( 'Export Information', 'beardo-multisite-user-export' ); ?></h2>
 			<ul>
 				<li><strong><?php esc_html_e( 'Security:', 'beardo-multisite-user-export' ); ?></strong> <?php esc_html_e( 'Exports require HTTPS and super admin privileges.', 'beardo-multisite-user-export' ); ?></li>
 				<li><strong><?php esc_html_e( 'Performance:', 'beardo-multisite-user-export' ); ?></strong> <?php esc_html_e( 'Large exports are processed in batches to prevent timeouts.', 'beardo-multisite-user-export' ); ?></li>

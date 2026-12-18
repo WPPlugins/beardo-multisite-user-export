@@ -67,7 +67,9 @@ jQuery(document).ready(function($) {
     function beardoMueShowNotice(type, message) {
         let $container = $('#beardo-mue-toast-container');
         if ($container.length === 0) {
-            $container = $('<div id="beardo-mue-toast-container" class="beardo-mue-toast-container" />');
+            // The console class brings the stylesheet's colour tokens to the
+            // toasts, which live on <body> outside the page's root.
+            $container = $('<div id="beardo-mue-toast-container" class="beardo-mue-toast-container beardo-mue-console" />');
             $('body').append($container);
         }
 
@@ -220,7 +222,7 @@ jQuery(document).ready(function($) {
                             // super admin's DOM unescaped.
                             rolesHtml += '<label>';
                             rolesHtml += '<input type="checkbox" name="export_roles[]" value="' + beardoMueEscapeHtml(role.key) + '" class="beardo-mue-role-checkbox">';
-                            rolesHtml += beardoMueEscapeHtml(role.name) + ' (' + beardoMueEscapeHtml(role.count) + ')';
+                            rolesHtml += '<span>' + beardoMueEscapeHtml(role.name) + ' <span class="beardo-mue-count">(' + beardoMueEscapeHtml(role.count) + ')</span></span>';
                             rolesHtml += '</label>';
                         });
                     }

@@ -2,183 +2,183 @@
 # This file is distributed under the GPL-2.0-or-later license.
 msgid ""
 msgstr ""
-"Project-Id-Version: Beardo Multisite User Export 1.3\n"
+"Project-Id-Version: Beardo Multisite User Export 1.4.0\n"
 "Report-Msgid-Bugs-To: https://beardo.tools/\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-09-22T12:57:00+00:00\n"
+"POT-Creation-Date: 2026-11-18T13:39:04+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Domain: beardo-multisite-user-export\n"
 
-#: admin/class-beardo-mue-export-history.php:92
+#: admin/class-beardo-mue-export-history.php:96
 msgid "%d days"
 msgstr ""
 
-#: admin/class-beardo-mue-export-forms.php:102
+#: admin/class-beardo-mue-export-forms.php:94
 msgid "-- Select a Site --"
 msgstr ""
 
-#: admin/class-beardo-mue-export-forms.php:234
+#: admin/class-beardo-mue-export-forms.php:217
 msgid "Active Users Only"
 msgstr ""
 
-#: admin/class-beardo-mue-export-history.php:153
+#: admin/class-beardo-mue-export-history.php:159
 msgid "All Sites"
 msgstr ""
 
-#: admin/class-beardo-mue-export-forms.php:233
+#: admin/class-beardo-mue-export-forms.php:216
 msgid "All Users"
 msgstr ""
 
-#: admin/class-beardo-mue-export-forms.php:329
+#: admin/class-beardo-mue-export-forms.php:311
 msgid "All exports are logged and can be viewed in the Export History tab."
 msgstr ""
 
-#: admin/class-beardo-mue-export-forms.php:308
+#: admin/class-beardo-mue-export-forms.php:292
 msgid "CSV (Comma-Separated Values)"
 msgstr ""
 
-#: admin/class-beardo-mue-export-forms.php:328
+#: admin/class-beardo-mue-export-forms.php:310
 msgid "CSV Safety:"
 msgstr ""
 
-#: admin/class-beardo-mue-export-forms.php:311
+#: admin/class-beardo-mue-export-forms.php:290
 msgid "Choose the file format for your export."
 msgstr ""
 
-#: includes/class-beardo-mue-spreadsheet-writer.php:152
+#: includes/class-beardo-mue-spreadsheet-writer.php:187
 msgid "Could not build the Excel workbook."
 msgstr ""
 
-#: admin/class-beardo-mue-export-history.php:112
+#: admin/class-beardo-mue-export-history.php:118
 msgid "Date/Time"
 msgstr ""
 
-#: admin/class-beardo-mue-export-forms.php:327
+#: admin/class-beardo-mue-export-forms.php:309
 msgid "Deduplication:"
 msgstr ""
 
-#: admin/class-beardo-mue-export-forms.php:236
+#: admin/class-beardo-mue-export-forms.php:219
 msgid "Deleted Users"
 msgstr ""
 
-#: admin/class-beardo-mue-export-history.php:160
+#: admin/class-beardo-mue-export-history.php:166
 msgid "Deleted site (#%d)"
 msgstr ""
 
-#: admin/class-beardo-mue-export-forms.php:208
+#: admin/class-beardo-mue-export-forms.php:192
 msgid "Deselect All"
 msgstr ""
 
-#: admin/class-beardo-mue-export-forms.php:265
+#: admin/class-beardo-mue-export-forms.php:256
 msgid "Email Address"
 msgstr ""
 
-#: admin/class-beardo-mue-admin-page.php:119
+#: admin/class-beardo-mue-admin-page.php:131
 msgid "Error loading roles. Please try again."
 msgstr ""
 
-#: admin/class-beardo-mue-admin-page.php:118
+#: admin/class-beardo-mue-admin-page.php:130
 msgid "Error loading roles: %s"
 msgstr ""
 
-#: admin/class-beardo-mue-export-forms.php:309
+#: admin/class-beardo-mue-export-forms.php:293
 msgid "Excel (.xlsx)"
 msgstr ""
 
-#: includes/class-beardo-mue-spreadsheet-writer.php:84
+#: includes/class-beardo-mue-spreadsheet-writer.php:99
 msgid "Excel export needs the PHP zip extension on this server. Use CSV instead."
 msgstr ""
 
-#: admin/class-beardo-mue-export-forms.php:304
+#: admin/class-beardo-mue-export-forms.php:289
 msgid "Export Format"
 msgstr ""
 
-#: admin/class-beardo-mue-admin-page.php:263
-msgid "Export History Log"
-msgstr ""
-
-#: admin/class-beardo-mue-export-history.php:73
-msgid "Export History as CSV"
+#: admin/class-beardo-mue-admin-page.php:265
+msgid "Export History"
 msgstr ""
 
 #: admin/class-beardo-mue-export-history.php:74
+msgid "Export History as CSV"
+msgstr ""
+
+#: admin/class-beardo-mue-export-history.php:75
 msgid "Export History as Excel"
 msgstr ""
 
-#: admin/class-beardo-mue-export-forms.php:323
+#: admin/class-beardo-mue-export-forms.php:305
 msgid "Export Information"
 msgstr ""
 
-#: admin/class-beardo-mue-admin-page.php:66 admin/class-beardo-mue-export-forms.php:194
+#: admin/class-beardo-mue-admin-page.php:78 admin/class-beardo-mue-export-forms.php:178
 msgid "Export Users"
 msgstr ""
 
-#: admin/class-beardo-mue-admin-page.php:262
-msgid "Export Users by Role"
+#: admin/class-beardo-mue-admin-page.php:264
+msgid "Export by Role"
 msgstr ""
 
-#: admin/class-beardo-mue-admin-page.php:261
-msgid "Export Users by Site"
+#: admin/class-beardo-mue-admin-page.php:263
+msgid "Export by Site"
 msgstr ""
 
-#: admin/class-beardo-mue-admin-page.php:114
+#: admin/class-beardo-mue-admin-page.php:126
 msgid "Export failed: %s"
 msgstr ""
 
-#: admin/class-beardo-mue-admin-page.php:115
+#: admin/class-beardo-mue-admin-page.php:127
 msgid "Export failed: unable to submit the form."
 msgstr ""
 
-#: admin/class-beardo-mue-admin-page.php:112
+#: admin/class-beardo-mue-admin-page.php:124
 msgid "Export finished. If your download did not start, please check browser download settings."
 msgstr ""
 
-#: admin/class-beardo-mue-admin-page.php:111
+#: admin/class-beardo-mue-admin-page.php:123
 msgid "Export started. If you did not receive a download, check browser download settings or try again."
 msgstr ""
 
-#: admin/class-beardo-mue-admin-page.php:110
+#: admin/class-beardo-mue-admin-page.php:122
 msgid "Export started. Your download should begin shortly."
 msgstr ""
 
-#: admin/class-beardo-mue-admin-page.php:109
+#: admin/class-beardo-mue-admin-page.php:121
 msgid "Exporting… Please wait"
 msgstr ""
 
-#: admin/class-beardo-mue-export-forms.php:325
+#: admin/class-beardo-mue-export-forms.php:307
 msgid "Exports require HTTPS and super admin privileges."
 msgstr ""
 
-#: admin/class-beardo-mue-export-forms.php:276
+#: admin/class-beardo-mue-export-forms.php:267
 msgid "Fields to Export"
 msgstr ""
 
-#: admin/class-beardo-mue-export-forms.php:238
+#: admin/class-beardo-mue-export-forms.php:214
 msgid "Filter users by their account status."
 msgstr ""
 
-#: admin/class-beardo-mue-export-forms.php:266
+#: admin/class-beardo-mue-export-forms.php:257
 msgid "First Name"
 msgstr ""
 
-#: admin/class-beardo-mue-export-forms.php:87
+#: admin/class-beardo-mue-export-forms.php:82
 msgid "First select a site, then choose which roles from that site to export."
 msgstr ""
 
-#: admin/class-beardo-mue-export-history.php:117
+#: admin/class-beardo-mue-export-history.php:123
 msgid "Format"
 msgstr ""
 
-#: admin/class-beardo-mue-export-forms.php:328
+#: admin/class-beardo-mue-export-forms.php:310
 msgid "Formula characters are automatically escaped to prevent injection attacks."
 msgstr ""
 
-#: admin/class-beardo-mue-export-forms.php:247
+#: admin/class-beardo-mue-export-forms.php:236
 msgid "From:"
 msgstr ""
 
@@ -186,7 +186,7 @@ msgstr ""
 msgid "HTTPS is required to export user data. Please enable SSL/TLS on your site."
 msgstr ""
 
-#: admin/class-beardo-mue-export-forms.php:329
+#: admin/class-beardo-mue-export-forms.php:311
 msgid "History:"
 msgstr ""
 
@@ -198,7 +198,7 @@ msgstr ""
 msgid "Invalid roles selected."
 msgstr ""
 
-#: admin/class-beardo-mue-admin-page.php:143
+#: admin/class-beardo-mue-admin-page.php:155
 msgid "Invalid site ID."
 msgstr ""
 
@@ -206,19 +206,19 @@ msgstr ""
 msgid "Invalid site selected."
 msgstr ""
 
-#: admin/class-beardo-mue-export-forms.php:326
+#: admin/class-beardo-mue-export-forms.php:308
 msgid "Large exports are processed in batches to prevent timeouts."
 msgstr ""
 
-#: admin/class-beardo-mue-export-forms.php:267
+#: admin/class-beardo-mue-export-forms.php:258
 msgid "Last Name"
 msgstr ""
 
-#: admin/class-beardo-mue-export-forms.php:150
+#: admin/class-beardo-mue-export-forms.php:135
 msgid "Loading roles…"
 msgstr ""
 
-#: admin/class-beardo-mue-admin-page.php:257
+#: admin/class-beardo-mue-admin-page.php:298
 msgid "Multisite User Export"
 msgstr ""
 
@@ -226,7 +226,7 @@ msgstr ""
 msgid "Multisite User Export:"
 msgstr ""
 
-#: admin/class-beardo-mue-export-forms.php:32
+#: admin/class-beardo-mue-export-forms.php:34
 msgid "Network-Wide Export:"
 msgstr ""
 
@@ -234,11 +234,11 @@ msgstr ""
 msgid "No export history found."
 msgstr ""
 
-#: admin/class-beardo-mue-export-history.php:182
+#: admin/class-beardo-mue-export-history.php:188
 msgid "No history to export."
 msgstr ""
 
-#: admin/class-beardo-mue-admin-page.php:116
+#: admin/class-beardo-mue-admin-page.php:128
 msgid "No roles found for this site."
 msgstr ""
 
@@ -246,115 +246,107 @@ msgstr ""
 msgid "No users found matching the criteria."
 msgstr ""
 
-#: admin/class-beardo-mue-export-forms.php:252
+#: admin/class-beardo-mue-export-forms.php:233
 msgid "Optional: Filter users by registration date."
 msgstr ""
 
-#: admin/class-beardo-mue-export-forms.php:326
+#: admin/class-beardo-mue-export-forms.php:308
 msgid "Performance:"
 msgstr ""
 
-#: admin/class-beardo-mue-admin-page.php:132
+#: admin/class-beardo-mue-admin-page.php:144
 msgid "Permission denied."
 msgstr ""
 
-#: admin/class-beardo-mue-admin-page.php:120
+#: admin/class-beardo-mue-admin-page.php:132
 msgid "Please select a site first."
 msgstr ""
 
-#: includes/class-beardo-mue-export-request-validator.php:52 admin/class-beardo-mue-admin-page.php:122
+#: includes/class-beardo-mue-export-request-validator.php:52 admin/class-beardo-mue-admin-page.php:134
 msgid "Please select at least one field to export."
 msgstr ""
 
-#: includes/class-beardo-mue-export-request-validator.php:48 admin/class-beardo-mue-admin-page.php:121
+#: includes/class-beardo-mue-export-request-validator.php:48 admin/class-beardo-mue-admin-page.php:133
 msgid "Please select at least one role to export."
 msgstr ""
 
-#: admin/class-beardo-mue-export-forms.php:269
+#: admin/class-beardo-mue-export-forms.php:260
 msgid "Registration Date"
 msgstr ""
 
-#: admin/class-beardo-mue-export-forms.php:244
+#: admin/class-beardo-mue-export-forms.php:232
 msgid "Registration Date Range"
 msgstr ""
 
-#: admin/class-beardo-mue-export-history.php:88
+#: admin/class-beardo-mue-export-history.php:92
 msgid "Retention Period:"
 msgstr ""
 
-#: admin/class-beardo-mue-export-forms.php:268
+#: admin/class-beardo-mue-export-forms.php:259
 msgid "Role(s)"
 msgstr ""
 
-#: admin/class-beardo-mue-export-history.php:114
+#: admin/class-beardo-mue-export-history.php:120
 msgid "Roles"
 msgstr ""
 
-#: includes/class-beardo-mue-export-request-validator.php:37 admin/class-beardo-mue-admin-page.php:137 admin/class-beardo-mue-export-history.php:176
+#: includes/class-beardo-mue-export-request-validator.php:37 admin/class-beardo-mue-admin-page.php:149 admin/class-beardo-mue-export-history.php:182
 msgid "Security check failed."
 msgstr ""
 
-#: admin/class-beardo-mue-export-forms.php:325
+#: admin/class-beardo-mue-export-forms.php:307
 msgid "Security:"
 msgstr ""
 
-#: admin/class-beardo-mue-export-forms.php:207
+#: admin/class-beardo-mue-export-forms.php:191
 msgid "Select All"
 msgstr ""
 
-#: admin/class-beardo-mue-export-forms.php:98
+#: admin/class-beardo-mue-export-forms.php:91
 msgid "Select Site"
 msgstr ""
 
-#: admin/class-beardo-mue-export-forms.php:105
+#: admin/class-beardo-mue-export-forms.php:92
 msgid "Select a site to load its available roles."
 msgstr ""
 
-#: admin/class-beardo-mue-export-forms.php:280
-msgid "Select fields"
-msgstr ""
-
-#: admin/class-beardo-mue-export-forms.php:158
+#: admin/class-beardo-mue-export-forms.php:139
 msgid "Select one or more roles from this site."
 msgstr ""
 
-#: admin/class-beardo-mue-export-forms.php:59
+#: admin/class-beardo-mue-export-forms.php:47
 msgid "Select one or more roles. Counts show unique users across the network."
 msgstr ""
 
-#: admin/class-beardo-mue-export-forms.php:49 admin/class-beardo-mue-export-forms.php:153
-msgid "Select roles"
-msgstr ""
-
-#: admin/class-beardo-mue-export-forms.php:33
+#: admin/class-beardo-mue-export-forms.php:35
 msgid "Select roles to export users across all sites in the network. Users will be deduplicated and shown with all their associated sites."
 msgstr ""
 
-#: admin/class-beardo-mue-export-forms.php:290
+#: admin/class-beardo-mue-export-forms.php:268
 msgid "Select which fields to include in the export."
 msgstr ""
 
-#: admin/class-beardo-mue-export-history.php:115
+#: admin/class-beardo-mue-export-history.php:121
 msgid "Site"
 msgstr ""
 
-#: admin/class-beardo-mue-export-forms.php:86
+#: admin/class-beardo-mue-export-forms.php:81
 msgid "Site-Specific Export:"
 msgstr ""
 
-#: admin/class-beardo-mue-export-forms.php:270
+#: admin/class-beardo-mue-export-forms.php:261
 msgid "Sites"
 msgstr ""
 
-#: admin/class-beardo-mue-export-forms.php:235
+#: admin/class-beardo-mue-export-forms.php:218
 msgid "Spam Users"
 msgstr ""
 
-#: admin/class-beardo-mue-export-forms.php:271
+#: admin/class-beardo-mue-export-forms.php:262
 msgid "Status"
 msgstr ""
 
-#: admin/class-beardo-mue-admin-page.php:123
+#: admin/class-beardo-mue-admin-page.php:135
 msgid "The \"From\" date must be earlier than the \"To\" date."
 msgstr ""
 
@@ -362,39 +354,43 @@ msgstr ""
 msgid "This plugin requires WordPress Multisite to be enabled."
 msgstr ""
 
-#: admin/class-beardo-mue-export-forms.php:250
+#: admin/class-beardo-mue-export-forms.php:240
 msgid "To:"
 msgstr ""
 
-#: admin/class-beardo-mue-export-history.php:86
+#: admin/class-beardo-mue-export-history.php:88
 msgid "Total Exports:"
 msgstr ""
 
-#: admin/class-beardo-mue-export-history.php:113
+#: admin/class-beardo-mue-export-history.php:119
 msgid "User"
 msgstr ""
 
-#: admin/class-beardo-mue-export-forms.php:263
+#: admin/class-beardo-mue-admin-page.php:336
+msgid "User Export sections"
+msgstr ""
+
+#: admin/class-beardo-mue-export-forms.php:254
 msgid "User ID"
 msgstr ""
 
-#: admin/class-beardo-mue-export-forms.php:45 admin/class-beardo-mue-export-forms.php:146
+#: admin/class-beardo-mue-export-forms.php:46 admin/class-beardo-mue-export-forms.php:138
 msgid "User Roles"
 msgstr ""
 
-#: admin/class-beardo-mue-export-forms.php:229
+#: admin/class-beardo-mue-export-forms.php:213
 msgid "User Status"
 msgstr ""
 
-#: admin/class-beardo-mue-export-forms.php:264
+#: admin/class-beardo-mue-export-forms.php:255
 msgid "Username"
 msgstr ""
 
-#: admin/class-beardo-mue-export-history.php:116
+#: admin/class-beardo-mue-export-history.php:122
 msgid "Users Exported"
 msgstr ""
 
-#: admin/class-beardo-mue-export-forms.php:327
+#: admin/class-beardo-mue-export-forms.php:309
 msgid "Users appearing on multiple sites are listed once with all associated sites."
 msgstr ""
 
@@ -402,11 +398,11 @@ msgstr ""
 msgid "View and manage export history. Records are automatically deleted after %d days."
 msgstr ""
 
-#: admin/class-beardo-mue-export-forms.php:177
+#: admin/class-beardo-mue-export-forms.php:161
 msgid "Warning:"
 msgstr ""
 
-#: admin/class-beardo-mue-admin-page.php:249 admin/class-beardo-mue-export-history.php:51
+#: admin/class-beardo-mue-admin-page.php:291 admin/class-beardo-mue-export-history.php:51
 msgid "You do not have permission to access this page."
 msgstr ""
 
@@ -418,11 +414,11 @@ msgstr ""
 msgid "You do not have permission to export users."
 msgstr ""
 
-#: admin/class-beardo-mue-export-history.php:171
+#: admin/class-beardo-mue-export-history.php:177
 msgid "You do not have permission to perform this action."
 msgstr ""
 
-#: admin/class-beardo-mue-export-forms.php:178
+#: admin/class-beardo-mue-export-forms.php:162
 msgid "Your site is not using HTTPS. For security reasons, user data exports require a secure connection. Please enable SSL/TLS."
 msgstr ""
 

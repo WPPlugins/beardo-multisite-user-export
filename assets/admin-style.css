@@ -1,155 +1,493 @@
-/* Multisite User Export - Admin Styles */
+/*
+ * Multisite User Export - admin styles.
+ *
+ * The family's standard network-admin look, shared with the Activation
+ * Console and SEOPress Network Sync: sections down the left, white cards on
+ * the grey admin background, accent-tinted buttons.
+ */
 
-.beardo-mue-export-form {
-    max-width: 900px;
+/*
+ * Token layer: light defaults, scoped to the plugin (never :root — generic
+ * names collide and :root loses to element-scoped re-declarations by themes).
+ * Admin themes (e.g. WP Admin Pro) re-theme by re-declaring these tokens on
+ * #beardo-mue-root; every colour below reads a token. The token names match
+ * the Activation Console's (--beardo-mac-*) so one remap pattern serves both.
+ */
+.beardo-mue-console {
+	--beardo-mue-surface: #fff;
+	--beardo-mue-surface-alt: #f8f9fa;
+	--beardo-mue-border: #dcdcde;
+	--beardo-mue-border-soft: #f0f0f1;
+	--beardo-mue-control-border: #8c8f94;
+	--beardo-mue-text: #1d2327;
+	--beardo-mue-text-muted: #50575e;
+	--beardo-mue-row-hover: #f6f7f7;
+	--beardo-mue-accent: var(--wp-admin-theme-color, #2271b1);
+	--beardo-mue-accent-dark: var(--wp-admin-theme-color-darker-10, #135e96);
+	/* Relative to the admin colour scheme, so it reads on light and dark. */
+	--beardo-mue-accent-tint: rgba(var(--wp-admin-theme-color--rgb, 34, 113, 177), 0.08);
+	--beardo-mue-on-accent: #fff;
+	--beardo-mue-good: #2e9e4f;
+	--beardo-mue-good-bg: #edfaef;
+	--beardo-mue-warn: #d98e00;
+	--beardo-mue-warn-bg: #fef8ee;
+	--beardo-mue-bad: #d63638;
+	--beardo-mue-bad-bg: #fcf0f1;
+
+	color: var(--beardo-mue-text);
+	max-width: 1200px;
+}
+
+#beardo-mue-root {
+	margin: 16px 0 24px;
+}
+
+#beardo-mue-root *,
+#beardo-mue-root *::before {
+	box-sizing: border-box;
+}
+
+/* Layout: sections down the left */
+
+.beardo-mue-layout {
+	align-items: flex-start;
+	display: flex;
+	gap: 24px;
+}
+
+.beardo-mue-tabs {
+	display: flex;
+	flex: none;
+	flex-direction: column;
+	gap: 4px;
+	position: sticky;
+	top: 48px;
+	width: 180px;
+}
+
+.beardo-mue-content {
+	flex: 1;
+	min-width: 0;
+}
+
+.beardo-mue-tab {
+	border-left: 3px solid transparent;
+	border-radius: 0 4px 4px 0;
+	color: var(--beardo-mue-text);
+	font-size: 14px;
+	font-weight: 600;
+	padding: 10px 14px;
+	text-decoration: none;
+}
+
+/*
+ * A tab sits on the grey admin background, where the accent colour is too
+ * pale for text. Hover and focus keep the resting text colour; the tint and
+ * the ring show the state.
+ */
+.beardo-mue-tab:hover,
+.beardo-mue-tab:focus {
+	color: var(--beardo-mue-text);
+}
+
+.beardo-mue-tab:hover {
+	background: var(--beardo-mue-accent-tint);
+}
+
+.beardo-mue-tab[aria-current] {
+	background: var(--beardo-mue-surface);
+	border-left-color: var(--beardo-mue-accent);
+	color: var(--beardo-mue-accent);
+}
+
+.beardo-mue-tab:focus,
+.beardo-mue-tab:focus-visible {
+	box-shadow: 0 0 0 2px var(--beardo-mue-accent);
+	outline: 2px solid transparent;
+}
+
+/* Forced colours replace the paints above, so the open tab gets a mark that survives. */
+@media (forced-colors: active) {
+	.beardo-mue-tab {
+		border-left-color: Canvas;
+	}
+
+	.beardo-mue-tab[aria-current] {
+		border-left-color: Highlight;
+		text-decoration: underline;
+	}
+}
+
+/* Intro line above a section's cards */
+
+#beardo-mue-root .beardo-mue-intro {
+	font-size: 14px;
+	line-height: 1.6;
+	margin: 0 0 16px;
+	max-width: 800px;
+}
+
+/* Cards */
+
+.beardo-mue-card {
+	background: var(--beardo-mue-surface);
+	border: 1px solid var(--beardo-mue-border);
+	border-radius: 8px;
+	box-shadow: 0 1px 2px rgb(0 0 0 / 4%);
+	margin: 0 0 16px;
+	padding: 20px 24px;
+}
+
+.beardo-mue-card fieldset {
+	border: 0;
+	margin: 0;
+	min-width: 0;
+	padding: 0;
+}
+
+#beardo-mue-root .beardo-mue-card-title {
+	color: var(--beardo-mue-text);
+	display: block;
+	font-size: 15px;
+	font-weight: 600;
+	line-height: 1.4;
+	margin: 0 0 4px;
+	padding: 0;
+}
+
+#beardo-mue-root .description {
+	color: var(--beardo-mue-text-muted);
+	font-style: normal;
+	margin: 0 0 12px;
+}
+
+.beardo-mue-required {
+	color: var(--beardo-mue-bad);
+}
+
+/* Form controls */
+
+#beardo-mue-root select,
+#beardo-mue-root input[type="date"] {
+	background-color: var(--beardo-mue-surface);
+	border: 1px solid var(--beardo-mue-control-border);
+	border-radius: 4px;
+	box-shadow: none;
+	color: var(--beardo-mue-text);
+	min-height: 40px;
+	padding: 0 12px;
+	transition: border-color 150ms linear;
+}
+
+#beardo-mue-root select {
+	max-width: 35rem;
+	padding-right: 32px;
+	width: 100%;
+}
+
+#beardo-mue-root select:focus,
+#beardo-mue-root input[type="date"]:focus {
+	border-color: var(--beardo-mue-accent);
+	box-shadow: 0 0 0 1px var(--beardo-mue-accent);
+	outline: 2px solid transparent;
+}
+
+#beardo-mue-root input[type="checkbox"] {
+	accent-color: var(--beardo-mue-accent);
+	flex: none;
+	margin: 0;
+}
+
+.beardo-mue-date-range {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px 24px;
+}
+
+.beardo-mue-date-range label {
+	align-items: center;
+	display: inline-flex;
+	font-weight: 600;
+	gap: 8px;
+}
+
+/* Checkbox tiles (roles and fields) */
+
+#beardo-mue-root .beardo-mue-select-buttons {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: 0 0 12px;
 }
 
 .beardo-mue-checkbox-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-    gap: 10px;
-    margin-top: 10px;
-    margin-bottom: 10px;
+	display: grid;
+	gap: 8px;
+	grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
 }
 
 .beardo-mue-checkbox-grid label {
-    display: flex;
-    align-items: center;
-    padding: 5px;
-    margin: 0;
+	align-items: center;
+	border: 1px solid var(--beardo-mue-border);
+	border-radius: 6px;
+	cursor: pointer;
+	display: flex;
+	gap: 10px;
+	margin: 0;
+	overflow-wrap: anywhere;
+	padding: 10px 12px;
+	transition: background-color 100ms linear, border-color 100ms linear;
 }
 
-.beardo-mue-checkbox-grid input[type="checkbox"] {
-    margin-right: 8px;
-    margin-top: 0;
+.beardo-mue-checkbox-grid label:hover {
+	background: var(--beardo-mue-accent-tint);
 }
 
-.beardo-mue-info-box {
-    margin-top: 30px;
-    padding-top: 5px;
-    padding-bottom: 12px;
+.beardo-mue-checkbox-grid label:has(input:checked) {
+	background: var(--beardo-mue-accent-tint);
+	border-color: var(--beardo-mue-accent);
 }
 
-.beardo-mue-info-box h3 {
-    margin-top: 0.5em;
+.beardo-mue-checkbox-grid label:has(input:focus-visible) {
+	box-shadow: 0 0 0 1px var(--beardo-mue-accent);
 }
 
-.beardo-mue-info-box ul {
-    margin: 10px 0 0 20px;
+.beardo-mue-count {
+	color: var(--beardo-mue-text-muted);
 }
 
-.beardo-mue-info-box li {
-    margin-bottom: 8px;
-    line-height: 1.6;
-}
-
-.beardo-mue-history-page {
-    max-width: 1200px;
-}
-
-.beardo-mue-history-actions {
-    margin: 20px 0;
-}
-
-.beardo-mue-history-page .wp-list-table th {
-    font-weight: 600;
-}
-
-.beardo-mue-history-page .wp-list-table td {
-    vertical-align: middle;
-}
-
-/* Responsive adjustments */
-@media screen and (max-width: 782px) {
-    .beardo-mue-checkbox-grid {
-        grid-template-columns: 1fr;
-    }
-}
-
-/* Button spacing */
-.beardo-mue-export-form .button-small {
-    margin-bottom: 10px;
-}
-
-/* Form table improvements */
-.beardo-mue-export-form .form-table th {
-    width: 200px;
-    padding-top: 20px;
-    vertical-align: top;
-}
-
-.beardo-mue-export-form .form-table td {
-    padding-top: 15px;
-}
-
-.beardo-mue-export-form .description {
-    font-style: italic;
-}
-
-/* Notice styling */
-.beardo-mue-export-form .notice {
-    margin: 20px 0;
-}
-
-/* Required field indicator */
-.beardo-mue-required {
-    color: #d63638;
-    font-weight: bold;
-}
-
-/* AJAX loading states */
 #beardo-mue-roles-loading {
-    padding: 10px 0;
-}
-
-#beardo-mue-roles-loading .spinner {
-    visibility: visible;
-}
-
-/* Form spacing */
-.beardo-mue-export-form-main {
-    margin-top: 20px;
-}
-
-/* Toast notifications (fixed so they're visible when scrolled) */
-.beardo-mue-toast-container {
-    position: fixed;
-    right: 20px;
-    bottom: 20px;
-    z-index: 99999;
-    width: 420px;
-    max-width: calc(100vw - 40px);
-}
-
-.beardo-mue-toast-container .notice {
-    margin: 0;
-    margin-top: 10px;
-}
-
-.beardo-mue-toast-container .notice p {
-    margin: 0.6em 0;
-}
-
-/* Utility: rows/blocks toggled by JS (replaces inline style attributes) */
-.beardo-mue-hidden {
-    display: none;
+	align-items: center;
+	color: var(--beardo-mue-text-muted);
+	display: flex;
+	gap: 8px;
 }
 
 .beardo-mue-inline-spinner {
-    float: none;
-    margin: 0;
+	float: none;
+	margin: 0;
 }
 
-/* History tab */
+/* Buttons */
+
+#beardo-mue-root .button {
+	background: var(--beardo-mue-accent-tint);
+	border: 1px solid transparent;
+	border-radius: 4px;
+	box-shadow: none;
+	color: var(--beardo-mue-accent);
+	font-size: 13px;
+	font-weight: 600;
+	line-height: normal;
+	min-height: 0;
+	padding: 9px 16px;
+	transition: all 0.1s linear;
+}
+
+#beardo-mue-root .button-small {
+	padding: 5px 12px;
+}
+
+#beardo-mue-root .button:hover,
+#beardo-mue-root .button-primary {
+	background: var(--beardo-mue-accent);
+	color: var(--beardo-mue-on-accent);
+}
+
+#beardo-mue-root .button-primary:hover {
+	background: var(--beardo-mue-accent-dark);
+}
+
+#beardo-mue-root .button:focus-visible {
+	box-shadow: 0 0 0 1px var(--beardo-mue-surface), 0 0 0 3px var(--beardo-mue-accent);
+	outline: 2px solid transparent;
+}
+
+#beardo-mue-root .button:disabled {
+	background: var(--beardo-mue-border-soft);
+	color: var(--beardo-mue-text-muted);
+	cursor: default;
+}
+
+#beardo-mue-root .beardo-mue-actions {
+	margin: 0 0 24px;
+	padding: 0;
+}
+
+/* Notices (in page and toasts) */
+
+.beardo-mue-console .notice {
+	background: var(--beardo-mue-surface);
+	border: 0;
+	border-left: 4px solid var(--beardo-mue-accent);
+	border-radius: 4px;
+	box-shadow: none;
+	color: var(--beardo-mue-text);
+	margin: 0 0 16px;
+	padding: 8px 16px;
+}
+
+.beardo-mue-console .notice-success {
+	background: var(--beardo-mue-good-bg);
+	border-left-color: var(--beardo-mue-good);
+}
+
+.beardo-mue-console .notice-warning {
+	background: var(--beardo-mue-warn-bg);
+	border-left-color: var(--beardo-mue-warn);
+}
+
+.beardo-mue-console .notice-error {
+	background: var(--beardo-mue-bad-bg);
+	border-left-color: var(--beardo-mue-bad);
+}
+
+/* Toasts: fixed so they are visible when scrolled */
+
+.beardo-mue-toast-container {
+	bottom: 20px;
+	max-width: calc(100vw - 40px);
+	position: fixed;
+	right: 20px;
+	width: 420px;
+	z-index: 99999;
+}
+
+.beardo-mue-toast-container .notice {
+	box-shadow: 0 4px 16px rgb(0 0 0 / 12%);
+	margin: 10px 0 0;
+}
+
+.beardo-mue-toast-container .notice p {
+	margin: 0.6em 0;
+}
+
+/* Export information */
+
+.beardo-mue-info-box ul {
+	margin: 8px 0 0;
+	padding-left: 20px;
+	list-style: disc;
+}
+
+.beardo-mue-info-box li {
+	line-height: 1.6;
+	margin-bottom: 6px;
+}
+
+/* History */
+
 .beardo-mue-inline-form {
-    display: inline-block;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
 }
 
-.beardo-mue-history-notice,
-.beardo-mue-history-table {
-    margin-top: 20px;
+.beardo-mue-history-actions {
+	margin: 0 0 16px;
 }
 
-.beardo-mue-history-summary {
-    margin-top: 15px;
+#beardo-mue-root .beardo-mue-empty {
+	color: var(--beardo-mue-text-muted);
+	margin: 0;
+	padding: 24px 12px;
+	text-align: center;
+}
+
+.beardo-mue-table-wrap {
+	border: 1px solid var(--beardo-mue-border);
+	border-radius: 6px;
+	overflow-x: auto;
+}
+
+#beardo-mue-root .beardo-mue-history-table {
+	background: var(--beardo-mue-surface);
+	border: 0;
+	box-shadow: none;
+	color: var(--beardo-mue-text);
+}
+
+#beardo-mue-root .beardo-mue-history-table th,
+#beardo-mue-root .beardo-mue-history-table td {
+	color: inherit;
+	padding: 10px 12px;
+	vertical-align: top;
+}
+
+#beardo-mue-root .beardo-mue-history-table thead th {
+	background: var(--beardo-mue-surface-alt);
+	border-bottom: 1px solid var(--beardo-mue-border);
+	color: var(--beardo-mue-text-muted);
+	font-size: 12px;
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+#beardo-mue-root .beardo-mue-history-table tbody tr {
+	background: var(--beardo-mue-surface);
+}
+
+#beardo-mue-root .beardo-mue-history-table tbody td {
+	border-bottom: 1px solid var(--beardo-mue-border-soft);
+}
+
+#beardo-mue-root .beardo-mue-history-table tbody tr:last-child td {
+	border-bottom: 0;
+}
+
+#beardo-mue-root .beardo-mue-history-table tbody tr:hover {
+	background: var(--beardo-mue-row-hover);
+}
+
+#beardo-mue-root .beardo-mue-history-table td:first-child {
+	white-space: nowrap;
+}
+
+.beardo-mue-meta {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	list-style: none;
+	margin: 12px 0 0;
+	padding: 0;
+}
+
+.beardo-mue-meta li {
+	background: var(--beardo-mue-row-hover);
+	border: 1px solid var(--beardo-mue-border);
+	border-radius: 999px;
+	font-size: 12px;
+	margin: 0;
+	padding: 4px 10px;
+}
+
+/* Narrow screens */
+
+@media screen and (max-width: 782px) {
+	/* Stretch, so the content column takes the viewport width instead of its widest line. */
+	.beardo-mue-layout {
+		align-items: stretch;
+		flex-direction: column;
+	}
+
+	.beardo-mue-tabs {
+		flex-direction: row;
+		flex-wrap: wrap;
+		position: static;
+		width: 100%;
+	}
+
+	.beardo-mue-card {
+		padding: 16px;
+	}
+
+	.beardo-mue-checkbox-grid {
+		grid-template-columns: 1fr;
+	}
+}
+
+/* Utility: blocks toggled by JS. Last, so it beats every display rule above. */
+.beardo-mue-hidden,
+#beardo-mue-root .beardo-mue-hidden {
+	display: none;
 }

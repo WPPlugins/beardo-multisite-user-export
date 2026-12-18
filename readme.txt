@@ -3,9 +3,9 @@ Contributors: beardotools
 Donate link: https://beardo.tools/donate/
 Tags: multisite, export users, user export, csv, network
 Requires at least: 5.8
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.3.2
+Stable tag: 1.4.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -129,12 +129,19 @@ WordPress 5.8 or later and PHP 8.0 or later, with multisite enabled.
 
 == Screenshots ==
 
-1. Export Users by Site: choose a site and its real roles load, with user counts
-2. Export Users by Role: network-wide role selection with unique user counts
-3. Field selection, status filter, registration date range, and format
-4. Export History Log: the full audit trail, downloadable as CSV or Excel
+1. Export by Site: choose a site and its real roles load, with user counts
+2. Export by Role: network-wide role selection with unique user counts
+3. Status filter, registration date range, field selection, and CSV or Excel (.xlsx) format
+4. Export History: the full audit trail, downloadable as CSV or Excel
 
 == Changelog ==
+
+= 1.4.0 =
+* Change: New admin look shared with the other Beardo network plugins: sections down the left (Export by Site, Export by Role, Export History), each setting in its own card, and role and field checkboxes as tiles that highlight when selected
+* Change: Buttons, focus rings and highlights follow the user's admin colour scheme
+* Change: Export history shows its table and totals in one card; an empty history shows a plain message instead of a notice
+* Change: An unknown section in the page URL now opens Export by Site instead of Export History
+* Theming: The screen's colours are CSS custom properties scoped to the plugin, so admin themes can re-theme it without overriding selectors
 
 = 1.3.2 =
 * Security: CSV exports now use RFC 4180 quoting (quotes doubled, no backslash escape), so a user-supplied name containing a \" sequence can no longer break out of its cell and slip unescaped values past formula-injection protection
@@ -198,6 +205,9 @@ WordPress 5.8 or later and PHP 8.0 or later, with multisite enabled.
 * Chunked query processing for large networks
 
 == Upgrade Notice ==
+
+= 1.4.0 =
+Interface release: the export screen adopts the shared Beardo network admin look. No change to export files or settings; safe to update.
 
 = 1.3.2 =
 Security hardening release: fixes CSV quoting so user-supplied names cannot spill into adjacent cells, and fixes the status filter so "Active Users Only" no longer includes spam and deleted accounts. Update recommended for all networks.

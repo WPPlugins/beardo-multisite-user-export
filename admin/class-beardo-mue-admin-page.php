@@ -23,6 +23,18 @@ class Beardo_MUE_Admin_Page {
 	const ROLE_COUNTS_TRANSIENT = 'beardo_mue_network_role_counts';
 
 	/**
+	 * Admin page slug.
+	 */
+	const PAGE_SLUG = 'beardo-mue-export-users';
+
+	/**
+	 * Section keys, as they appear in the ?tab= query argument.
+	 */
+	const TAB_BY_SITE = 'by-site';
+	const TAB_BY_ROLE = 'by-role';
+	const TAB_HISTORY = 'history';
+
+	/**
 	 * Instance of this class.
 	 *
 	 * @var Beardo_MUE_Admin_Page|null
@@ -70,7 +82,7 @@ class Beardo_MUE_Admin_Page {
 			$menu_label,
 			$menu_label,
 			Beardo_MUE_Security::CAP_MANAGE,
-			'beardo-mue-export-users',
+			self::PAGE_SLUG,
 			array( $this, 'render_page' )
 		);
 	}
@@ -81,7 +93,7 @@ class Beardo_MUE_Admin_Page {
 	 * @param string $hook Current admin page hook.
 	 */
 	public function enqueue_scripts( $hook ) {
-		if ( 'users_page_beardo-mue-export-users' !== $hook ) {
+		if ( 'users_page_' . self::PAGE_SLUG !== $hook ) {
 			return;
 		}
 
@@ -242,63 +254,109 @@ class Beardo_MUE_Admin_Page {
 	}
 
 	/**
+	 * Section => label, in display order.
+	 *
+	 * @return array<string,string>
+	 */
+	public function get_tabs() {
+		return array(
+			self::TAB_BY_SITE => __( 'Export by Site', 'beardo-multisite-user-export' ),
+			self::TAB_BY_ROLE => __( 'Export by Role', 'beardo-multisite-user-export' ),
+			self::TAB_HISTORY => __( 'Export History', 'beardo-multisite-user-export' ),
+		);
+	}
+
+	/**
+	 * Section named in the URL, allowlisted against get_tabs().
+	 *
+	 * @return string Section key; the by-site export when missing or unknown.
+	 */
+	private function get_current_tab() {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only tab navigation.
+		$tab = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : '';
+
+		return isset( $this->get_tabs()[ $tab ] ) ? $tab : self::TAB_BY_SITE;
+	}
+
+	/**
 	 * Render admin page.
+	 *
+	 * The family's standard network-admin layout: sections down the left as
+	 * plain links beside a content column. #beardo-mue-root carries
+	 * .beardo-mue-console, the class the stylesheet's token layer is scoped
+	 * to, so an admin theme re-themes the screen by re-declaring the tokens.
 	 */
 	public function render_page() {
 		if ( ! current_user_can( Beardo_MUE_Security::CAP_MANAGE ) ) {
 			wp_die( esc_html__( 'You do not have permission to access this page.', 'beardo-multisite-user-export' ) );
 		}
 
-		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only tab navigation.
-		$active_tab = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : 'by-site';
+		$active_tab = $this->get_current_tab();
 
 		?>
 		<div class="wrap">
 			<h1><?php esc_html_e( 'Multisite User Export', 'beardo-multisite-user-export' ); ?></h1>
 
-			<h2 class="nav-tab-wrapper">
-				<?php
-				$this->render_nav_tab( 'by-site', __( 'Export Users by Site', 'beardo-multisite-user-export' ), $active_tab );
-				$this->render_nav_tab( 'by-role', __( 'Export Users by Role', 'beardo-multisite-user-export' ), $active_tab );
-				$this->render_nav_tab( 'history', __( 'Export History Log', 'beardo-multisite-user-export' ), $active_tab );
-				?>
-			</h2>
-
-			<?php
-			$is_ssl = is_ssl();
-
-			if ( 'by-site' === $active_tab ) {
-				$this->forms->render_by_site_form( $is_ssl );
-			} elseif ( 'by-role' === $active_tab ) {
-				$this->forms->render_by_role_form( $this->get_network_roles_with_counts(), $is_ssl );
-			} else {
-				Beardo_MUE_Export_History::get_instance()->render_history_page();
-			}
-			?>
+			<div id="beardo-mue-root" class="beardo-mue-console">
+				<div class="beardo-mue-layout">
+					<?php $this->render_nav( $active_tab ); ?>
+					<div class="beardo-mue-content">
+						<?php $this->render_tab_content( $active_tab ); ?>
+					</div>
+				</div>
+			</div>
 		</div>
 		<?php
 	}
 
 	/**
-	 * Render one navigation tab link.
+	 * Render the open section.
 	 *
-	 * @param string $tab        Tab slug.
-	 * @param string $label      Tab label (already translated).
-	 * @param string $active_tab Currently active tab slug.
+	 * @param string $active_tab Open section key.
 	 */
-	private function render_nav_tab( $tab, $label, $active_tab ) {
-		$url = add_query_arg(
+	private function render_tab_content( $active_tab ) {
+		$is_ssl = is_ssl();
+
+		if ( self::TAB_HISTORY === $active_tab ) {
+			Beardo_MUE_Export_History::get_instance()->render_history_page();
+		} elseif ( self::TAB_BY_ROLE === $active_tab ) {
+			$this->forms->render_by_role_form( $this->get_network_roles_with_counts(), $is_ssl );
+		} else {
+			$this->forms->render_by_site_form( $is_ssl );
+		}
+	}
+
+	/**
+	 * Sections down the left. Plain links, so each section has its own URL.
+	 *
+	 * @param string $active_tab Open section key.
+	 */
+	private function render_nav( $active_tab ) {
+		?>
+		<nav class="beardo-mue-tabs" aria-label="<?php esc_attr_e( 'User Export sections', 'beardo-multisite-user-export' ); ?>">
+			<?php foreach ( $this->get_tabs() as $tab => $label ) : ?>
+				<a class="beardo-mue-tab" href="<?php echo esc_url( $this->get_tab_url( $tab ) ); ?>"<?php echo $active_tab === $tab ? ' aria-current="page"' : ''; ?>>
+					<?php echo esc_html( $label ); ?>
+				</a>
+			<?php endforeach; ?>
+		</nav>
+		<?php
+	}
+
+	/**
+	 * URL of one section.
+	 *
+	 * @param string $tab Section key.
+	 * @return string
+	 */
+	private function get_tab_url( $tab ) {
+		return add_query_arg(
 			array(
-				'page' => 'beardo-mue-export-users',
+				'page' => self::PAGE_SLUG,
 				'tab'  => $tab,
 			),
 			network_admin_url( 'users.php' )
 		);
-		?>
-		<a href="<?php echo esc_url( $url ); ?>" class="nav-tab <?php echo $active_tab === $tab ? 'nav-tab-active' : ''; ?>">
-			<?php echo esc_html( $label ); ?>
-		</a>
-		<?php
 	}
 }
 
